@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#005CA9" />
+  <meta name="description" content="Tramle Montpellier — Devinez chaque jour le trajet secret en 5 étapes sur le réseau de tramway et bus de Montpellier (Open Data Montpellier Méditerranée Métropole)." />
+  <title>Tramle Montpellier · Jeu quotidien du réseau TaM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23005CA9'/%3E%3Crect x='14' y='14' width='36' height='30' rx='8' fill='%23ffffff'/%3E%3Crect x='20' y='20' width='24' height='12' rx='3' fill='%23005CA9'/%3E%3Ccircle cx='23' cy='38' r='3' fill='%23EF7D00'/%3E%3Ccircle cx='41' cy='38' r='3' fill='%23C8D400'/%3E%3Cpath d='M22 48l-4 6M42 48l4 6' stroke='%23287431' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Signature 5-line TaM Montpellier official GTFS color ribbon -->
+    <div class="tam-ribbon" aria-hidden="true">
+      <span style="background:#005CA9"></span>
+      <span style="background:#EF7D00"></span>
+      <span style="background:#C8D400"></span>
+      <span style="background:#4B2A0E"></span>
+      <span style="background:#287431"></span>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="14" rx="4" />
+            <path d="M4 11h16" />
+            <path d="M12 3v8" />
+            <circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+            <path d="M8 17l-2 4" />
+            <path d="M16 17l2 4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Tramle</h1>
+            <span id="puzzle-badge" class="puzzle-badge">#1</span>
+          </div>
+          <span class="brand-subtitle">Montpellier · Open Data</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="Basculer le mode sombre" title="Mode sombre / clair">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" id="btn-network" class="icon-btn" aria-label="Plan du réseau TaM" title="Plan des lignes et pôles">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+            <line x1="9" y1="3" x2="9" y2="18" />
+            <line x1="15" y1="6" x2="15" y2="21" />
+          </svg>
+        </button>
+        <button type="button" id="btn-stats" class="streak-pill" aria-label="Statistiques et série" title="Statistiques et série">
+          <span class="streak-flame" aria-hidden="true">🔥</span>
+          <span id="header-streak">0</span>
+        </button>
+        <button type="button" id="btn-rules" class="icon-btn" aria-label="Règles du jeu" title="Comment jouer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="Modes de jeu">
+      <button
+        type="button"
+        role="tab"
+        id="tab-tram"
+        class="mode-tab is-active"
+        data-mode="tram"
+        aria-selected="true"
+      >
+        <span class="tab-title">Mode Tram</span>
+        <span class="tab-meta">T1 à T5</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-montpellierain"
+        class="mode-tab"
+        data-mode="montpellierain"
+        aria-selected="false"
+      >
+        <span class="tab-title">Mode Montpelliérain</span>
+        <span class="tab-meta">Tram + Bus</span>
+      </button>
+    </nav>
+
+    <!-- Quick Guide Strip -->
+    <div class="guide-strip">
+      <span>Devinez le trajet du jour en <strong>6 essais</strong> (correspondances réelles)</span>
+      <div class="guide-strip-links">
+        <button type="button" id="btn-guide-rules" class="strip-link">Règles</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="btn-guide-faq" class="strip-link">FAQ</button>
+      </div>
+    </div>
+
+    <!-- Main Game Content -->
+    <main class="game-main">
+      <!-- Feedback Banner (Errors / Info) -->
+      <div id="feedback-banner" class="feedback-banner" role="alert" aria-live="polite" hidden></div>
+
+      <!-- Column itinerary headers -->
+      <div class="board-columns" aria-hidden="true">
+        <span>Ligne 1</span>
+        <span>Pôle 1</span>
+        <span>Ligne 2</span>
+        <span>Pôle 2</span>
+        <span>Ligne 3</span>
+      </div>
+
+      <!-- 6x5 Wordle/Subwaydle Grid -->
+      <section id="game-board" class="game-board" aria-label="Grille des 6 essais"></section>
+
+      <!-- End of game result panel -->
+      <section id="result-card" class="result-card" hidden aria-live="polite">
+        <div class="result-header">
+          <span id="result-badge" class="result-badge">Bravo !</span>
+          <span id="result-attempts" class="result-attempts">3/6 essais</span>
+        </div>
+        <p id="result-subtitle" class="result-subtitle">Trajet du jour :</p>
+        <div id="result-route" class="result-route"></div>
+        <div class="result-actions">
+          <button type="button" id="btn-share" class="btn-primary btn-share">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Partager</span>
+          </button>
+          <button type="button" id="btn-switch-other-mode" class="btn-secondary">
+            Essayer l'autre mode
+          </button>
+        </div>
+        <pre id="share-preview" class="share-preview" hidden></pre>
+      </section>
+
+      <!-- Context-Aware Visual Selector Dock -->
+      <section id="selector-dock" class="selector-dock" aria-label="Sélecteur de trajet">
+        <div class="selector-header">
+          <div class="selector-prompt">
+            <span id="step-indicator" class="step-pill">Étape 1/5</span>
+            <span id="selector-title" class="selector-title">Choisissez la Ligne 1</span>
+          </div>
+          <div class="selector-mini-nav">
+            <button type="button" id="btn-clear-row" class="text-btn" title="Effacer toute la ligne">Vider</button>
+          </div>
+        </div>
+
+        <!-- Line Selector (Slots 0, 2, 4) -->
+        <div id="line-picker" class="picker-panel">
+          <div id="tram-lines-group" class="line-group">
+            <div class="group-label">Tramways TaM</div>
+            <div id="tram-lines-grid" class="line-grid"></div>
+          </div>
+          <div id="bus-lines-group" class="line-group" hidden>
+            <div class="group-label">Bus majeurs &amp; BusTram</div>
+            <div id="bus-lines-grid" class="line-grid line-grid-bus"></div>
+          </div>
+        </div>
+
+        <!-- Hub Selector (Slots 1, 3) -->
+        <div id="hub-picker" class="picker-panel" hidden>
+          <div class="hub-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="hub-search"
+              class="hub-search"
+              placeholder="Filtrer un pôle (Comédie, Sabines, Corum...)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div id="hubs-grid" class="hubs-grid"></div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="dock-actions">
+          <button type="button" id="btn-backspace" class="btn-secondary btn-backspace">
+            ⌫ Effacer
+          </button>
+          <button type="button" id="btn-submit" class="btn-primary btn-submit">
+            Valider le trajet
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Independent Project & Open Data Footer -->
+    <footer class="app-footer">
+      <p class="footer-disclaimer">
+        <strong>Tramle Montpellier</strong> est un projet indépendant, non affilié à la TaM (Transports de l'agglomération de Montpellier), utilisant les données Open Data de Montpellier Méditerranée Métropole :
+        <a href="https://data.montpellier3m.fr" target="_blank" rel="noopener noreferrer">data.montpellier3m.fr</a>.
+      </p>
+      <p class="footer-contact">
+        Contact : <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>
+      </p>
+      <nav class="footer-links" aria-label="Liens utiles">
+        <button type="button" id="btn-footer-rules" class="footer-link-btn">Règles</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="btn-footer-faq" class="footer-link-btn">FAQ</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="btn-footer-rgpd" class="footer-link-btn">Confidentialité &amp; RGPD</button>
+        <span aria-hidden="true">·</span>
+        <a href="./admin.html" class="footer-link-anchor">Back-Office</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- RGPD Consent Banner -->
+  <aside id="rgpd-banner" class="rgpd-banner" role="region" aria-label="Bannière de confidentialité RGPD" hidden>
+    <div class="rgpd-content">
+      <div class="rgpd-text">
+        <strong>🍪 Confidentialité &amp; RGPD</strong>
+        <p>
+          Tramle Montpellier n'utilise <strong>aucun cookie publicitaire ni traceur tiers</strong>. Seul le stockage local (<code>localStorage</code>) de votre navigateur est utilisé pour sauvegarder votre partie du jour, votre série (streak) et votre mode sombre.
+          <button type="button" id="btn-rgpd-details" class="inline-link">En savoir plus</button>
+        </p>
+      </div>
+      <div class="rgpd-actions">
+        <button type="button" id="btn-rgpd-decline" class="btn-secondary btn-rgpd">Essentiel uniquement</button>
+        <button type="button" id="btn-rgpd-accept" class="btn-primary btn-rgpd">Accepter</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modal: Enhanced Step-by-Step Rules -->
+  <div id="modal-rules" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2 id="rules-title">Comment jouer à Tramle</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body rules-body">
+        <p class="rules-intro">
+          Chaque jour à minuit, un nouveau <strong>trajet secret de 5 étapes</strong> sur le réseau montpelliérain est à découvrir en <strong>6 essais maximum</strong>.
+        </p>
+
+        <div class="rules-diagram" aria-label="Structure du trajet">
+          <span class="tam-pill" style="background:#005CA9;color:#fff">T1</span>
+          <span class="arrow">→</span>
+          <span class="diagram-hub">Corum</span>
+          <span class="arrow">→</span>
+          <span class="tam-pill" style="background:#EF7D00;color:#fff">T2</span>
+          <span class="arrow">→</span>
+          <span class="diagram-hub">Rondelet</span>
+          <span class="arrow">→</span>
+          <span class="tam-pill" style="background:#4B2A0E;color:#fff">T4</span>
+        </div>
+
+        <ol class="rules-steps">
+          <li>
+            <strong>Choisissez votre mode en haut :</strong>
+            <em>Mode Tram</em> (lignes T1 à T5 uniquement) ou <em>Mode Montpelliérain</em> (Tram + 10 lignes de Bus &amp; BusTram A).
+          </li>
+          <li>
+            <strong>Remplissez les 5 étapes dans l'ordre :</strong>
+            touchez une pastille de ligne (<code>L1</code>, <code>L2</code>, <code>L3</code>) puis filtrez et sélectionnez un pôle d'échange (<code>Pôle 1</code>, <code>Pôle 2</code>). Vous pouvez cliquer sur n'importe quelle case de la ligne active pour la corriger.
+          </li>
+          <li>
+            <strong>Respectez les vraies correspondances :</strong>
+            le Pôle 1 doit relier Ligne 1 et Ligne 2 ; le Pôle 2 doit relier Ligne 2 et Ligne 3 (avec des lignes consécutives et des pôles différents). Un trajet impossible affiche une erreur <strong>sans consommer d'essai</strong>.
+          </li>
+          <li>
+            <strong>Aidez-vous du Plan (🗺️) :</strong>
+            l'icône carte dans l'en-tête affiche les 30 pôles d'échange et leurs lignes réelles issues de l'Open Data.
+          </li>
+        </ol>
+
+        <div class="legend-block">
+          <h3>Exemple d'indices couleurs</h3>
+          <div class="rules-example-row" aria-hidden="true">
+            <span class="ex-tile is-correct"><span class="tam-pill" style="background:#005CA9;color:#fff">T1</span></span>
+            <span class="ex-tile is-present">Corum</span>
+            <span class="ex-tile is-absent"><span class="tam-pill" style="background:#EF7D00;color:#fff">T2</span></span>
+            <span class="ex-tile is-correct">Rondelet</span>
+            <span class="ex-tile is-absent"><span class="tam-pill" style="background:#4B2A0E;color:#fff">T4</span></span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch">🟩</span>
+            <span><strong>Vert :</strong> bonne ligne ou bon pôle à la <strong>bonne place</strong>.</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch">🟨</span>
+            <span><strong>Jaune :</strong> présent dans le trajet du jour, mais à une <strong>autre place</strong>.</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch">⬜</span>
+            <span><strong>Gris :</strong> <strong>absent</strong> du trajet du jour (grisé sur le clavier).</span>
+          </div>
+        </div>
+
+        <div class="modal-cta-row">
+          <button type="button" id="btn-rules-to-faq" class="btn-secondary">Voir la FAQ</button>
+          <button type="button" class="btn-primary" data-close-modal>C'est parti !</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: FAQ -->
+  <div id="modal-faq" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="faq-title">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2 id="faq-title">Questions fréquentes (FAQ)</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body faq-body">
+        <details class="faq-item" open>
+          <summary>Qu'est-ce que Tramle Montpellier ?</summary>
+          <p>Tramle Montpellier est un jeu quotidien inspiré de Wordle et Subwaydle, dédié au réseau de tramways et bus de Montpellier. Chaque jour, un nouveau trajet secret de 5 étapes est programmé pour le Mode Tram et le Mode Montpelliérain.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Pourquoi mon trajet est-il refusé avant d'être validé ?</summary>
+          <p>Chaque proposition doit être réalisable en conditions réelles : le Pôle 1 doit être desservi par Ligne 1 et Ligne 2, le Pôle 2 par Ligne 2 et Ligne 3, deux lignes consécutives doivent être différentes et les deux pôles aussi. En cas d'erreur, aucun essai n'est consommé.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Quelle est la différence entre Mode Tram et Mode Montpelliérain ?</summary>
+          <p>Le <strong>Mode Tram</strong> se joue uniquement avec les 5 lignes de tramway (T1, T2, T3, T4, T5). Le <strong>Mode Montpelliérain</strong> ajoute les 10 grandes lignes structurantes de bus et le BusTram A (6, 7, 8, 10, 11, 13 La Navette, 14, 15 La Ronde, 16, BusTram A).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Quand arrive le nouveau trajet et est-ce qu'ils se répètent ?</summary>
+          <p>Un nouveau parcours est disponible chaque jour à minuit (heure locale). Six mois complets de trajets variés (183 jours par mode) sont programmés avec un algorithme anti-répétition qui équilibre toutes les lignes et évite de rejouer les mêmes pôles deux jours de suite.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>D'où viennent les données des arrêts et des couleurs ?</summary>
+          <p>Les arrêts, pôles d'échange, tracés de correspondances et codes couleurs officiels proviennent du jeu de données GTFS publié en Open Data par Montpellier Méditerranée Métropole sur <a href="https://data.montpellier3m.fr" target="_blank" rel="noopener noreferrer">data.montpellier3m.fr</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Tramle Montpellier est-il affilié à la TaM ?</summary>
+          <p>Non. Tramle Montpellier est un projet indépendant créé par des passionnés des transports montpelliérains, sans aucun lien commercial ou institutionnel avec la TaM.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Comment sont sauvegardées mes statistiques et ma série (streak) ?</summary>
+          <p>Vos statistiques et votre série sont enregistrées uniquement dans le stockage local (<code>localStorage</code>) de votre navigateur, sans compte ni envoi sur un serveur externe. Vous pouvez gérer ou effacer vos données à tout moment via <em>Confidentialité &amp; RGPD</em> en bas de page.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Comment signaler une erreur ou vous contacter ?</summary>
+          <p>Pour toute remarque, suggestion de trajet ou question liée au RGPD, écrivez-nous à <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: RGPD Privacy & Preferences -->
+  <div id="modal-rgpd" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rgpd-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="rgpd-title">Confidentialité &amp; RGPD</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body rules-body">
+        <p class="rules-intro">
+          Conformément au Règlement Général sur la Protection des Données (RGPD), voici comment Tramle Montpellier traite vos préférences :
+        </p>
+        <ul class="rules-list">
+          <li><strong>Aucune donnée personnelle collectée :</strong> pas d'inscription, pas de traceur publicitaire, pas de cookie tiers.</li>
+          <li><strong>Stockage local uniquement :</strong> si vous acceptez, votre progression quotidienne, vos statistiques, votre série (streak) et le thème sombre sont enregistrés localement dans votre navigateur (<code>localStorage</code>).</li>
+          <li><strong>Mode essentiel :</strong> si vous refusez, le jeu fonctionne pleinement en mémoire sans sauvegarder votre historique après fermeture de l'onglet.</li>
+          <li><strong>Contact &amp; droits :</strong> pour toute question, contactez <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>.</li>
+        </ul>
+        <p class="rgpd-status-line">
+          Statut actuel : <strong id="rgpd-current-status">En attente de choix</strong>
+        </p>
+        <div class="rgpd-modal-actions">
+          <button type="button" id="btn-rgpd-modal-accept" class="btn-primary">Accepter le stockage local</button>
+          <button type="button" id="btn-rgpd-modal-essential" class="btn-secondary">Essentiel uniquement</button>
+          <button type="button" id="btn-rgpd-clear-data" class="btn-danger-outline">Effacer toutes mes données locales</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Statistics & Streak -->
+  <div id="modal-stats" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="stats-title">Statistiques · <span id="stats-mode-label">Mode Tram</span></h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-kpis">
+          <div class="kpi">
+            <span id="stat-played" class="kpi-value">0</span>
+            <span class="kpi-label">Parties</span>
+          </div>
+          <div class="kpi">
+            <span id="stat-winrate" class="kpi-value">0%</span>
+            <span class="kpi-label">Victoires</span>
+          </div>
+          <div class="kpi kpi-highlight">
+            <span id="stat-streak" class="kpi-value">0</span>
+            <span class="kpi-label">Série 🔥</span>
+          </div>
+          <div class="kpi">
+            <span id="stat-max-streak" class="kpi-value">0</span>
+            <span class="kpi-label">Record</span>
+          </div>
+        </div>
+
+        <h3 class="dist-title">Répartition des essais</h3>
+        <div id="stats-distribution" class="dist-chart"></div>
+
+        <div class="stats-footer">
+          <button type="button" id="btn-stats-share" class="btn-primary" hidden>
+            Partager le résultat du jour
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: TaM Network Explorer -->
+  <div id="modal-network" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="network-title">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2 id="network-title">Réseau TaM · 30 Pôles d'échange</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="hub-search-wrap network-search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="network-search"
+            class="hub-search"
+            placeholder="Chercher un pôle ou une ligne (T5, La Ronde, A, Corum...)"
+            autocomplete="off"
+          />
+        </div>
+        <div id="network-lines-legend" class="network-lines-legend"></div>
+        <div id="network-hubs-list" class="network-hubs-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

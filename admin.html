@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Back-Office · Tramle Montpellier (Programmation 6 mois)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23005CA9'/%3E%3Crect x='14' y='14' width='36' height='30' rx='8' fill='%23ffffff'/%3E%3Crect x='20' y='20' width='24' height='12' rx='3' fill='%23005CA9'/%3E%3Ccircle cx='23' cy='38' r='3' fill='%23EF7D00'/%3E%3Ccircle cx='41' cy='38' r='3' fill='%23C8D400'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <div class="tam-ribbon" aria-hidden="true">
+    <span style="background:#005CA9"></span>
+    <span style="background:#EF7D00"></span>
+    <span style="background:#C8D400"></span>
+    <span style="background:#4B2A0E"></span>
+    <span style="background:#287431"></span>
+  </div>
+
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <a href="./index.html" class="back-link">← Retour au jeu</a>
+        <div>
+          <h1>Back-Office · Tramle Montpellier</h1>
+          <p class="admin-subtitle">Générateur anti-répétition &amp; programmation éditoriale de <code>schedule.json</code></p>
+        </div>
+      </div>
+
+      <div class="admin-header-actions">
+        <button type="button" id="btn-theme-admin" class="btn-outline" title="Basculer le mode sombre">🌙 Mode sombre</button>
+        <button type="button" id="btn-copy-json" class="btn-outline">📋 Copier JSON</button>
+        <button type="button" id="btn-download-json" class="btn-primary">⬇ Télécharger schedule.json</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Generator Controls Card -->
+    <section class="panel generator-panel">
+      <div class="panel-head">
+        <h2>Générateur de parcours variés</h2>
+        <span id="schedule-range-pill" class="badge-pill">183 jours programmés</span>
+      </div>
+      <div class="generator-form">
+        <label class="field">
+          <span>Date de début</span>
+          <input type="date" id="gen-start-date" value="2026-12-13" />
+        </label>
+        <label class="field">
+          <span>Durée (jours)</span>
+          <select id="gen-days">
+            <option value="30">1 mois (30 jours)</option>
+            <option value="90">3 mois (90 jours)</option>
+            <option value="183" selected>6 mois (183 jours)</option>
+            <option value="365">1 an (365 jours)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Graine (seed)</span>
+          <input type="text" id="gen-seed" value="tramle-mtp-6mois-2026" />
+        </label>
+        <div class="field-actions">
+          <button type="button" id="btn-random-seed" class="btn-outline" title="Nouvelle graine aléatoire">🎲 Nouvelle graine</button>
+          <button type="button" id="btn-generate-all" class="btn-primary">⚡ Régénérer le calendrier</button>
+        </div>
+      </div>
+      <p class="panel-hint">
+        L'algorithme anti-répétition garantit <strong>0 doublon</strong>, <strong>0 pôle répété deux jours de suite</strong> et un équilibrage automatique de toutes les lignes Tram (T1–T5) et Bus/BusTram. Une fois satisfait, téléchargez <code>schedule.json</code> et poussez-le sur GitHub pour déclencher le déploiement automatique sur Vercel.
+      </p>
+    </section>
+
+    <!-- Analytics KPIs & Line Balance -->
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">Jours programmés</span>
+        <strong id="kpi-days" class="kpi-val">—</strong>
+        <span id="kpi-period" class="kpi-sub">—</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Unicité Mode Tram</span>
+        <strong id="kpi-tram-unique" class="kpi-val">—</strong>
+        <span id="kpi-tram-repeats" class="kpi-sub">—</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Unicité Montpelliérain</span>
+        <strong id="kpi-mtp-unique" class="kpi-val">—</strong>
+        <span id="kpi-mtp-repeats" class="kpi-sub">—</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Validation GTFS TaM</span>
+        <strong id="kpi-valid" class="kpi-val">—</strong>
+        <span class="kpi-sub">Toutes correspondances vérifiées</span>
+      </article>
+    </section>
+
+    <section class="panel balance-panel">
+      <div class="panel-head">
+        <h2>Équilibrage des lignes sur la période</h2>
+        <div class="segmented">
+          <button type="button" class="seg-btn is-active" data-balance-mode="tram">Mode Tram</button>
+          <button type="button" class="seg-btn" data-balance-mode="montpellierain">Mode Montpelliérain</button>
+        </div>
+      </div>
+      <div id="balance-bars" class="balance-bars"></div>
+    </section>
+
+    <!-- Schedule Table -->
+    <section class="panel table-panel">
+      <div class="panel-head table-controls">
+        <h2>Calendrier des parcours quotidiens</h2>
+        <div class="filters">
+          <select id="filter-month" aria-label="Filtrer par mois">
+            <option value="">Tous les mois</option>
+          </select>
+          <input type="search" id="filter-search" placeholder="Chercher date, #N, ligne (T5, 15, A) ou pôle..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Date / #</th>
+              <th>Mode Tram (T1–T5)</th>
+              <th>Mode Montpelliérain (Tram + Bus)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>
+      <strong>Tramle Montpellier</strong> — Projet indépendant de la TaM utilisant les données Open Data de
+      <a href="https://data.montpellier3m.fr" target="_blank" rel="noopener noreferrer">data.montpellier3m.fr</a> ·
+      Contact : <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- Edit Route Modal -->
+  <div id="modal-edit" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="edit-title">Modifier le trajet</h2>
+        <button type="button" id="btn-close-edit" class="icon-close" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="edit-subtitle" class="edit-sub"></p>
+        <div id="edit-error" class="edit-error" hidden role="alert"></div>
+
+        <div class="edit-grid">
+          <label class="field">
+            <span>Ligne 1</span>
+            <select id="edit-l1"></select>
+          </label>
+          <label class="field">
+            <span>Pôle d'échange 1</span>
+            <select id="edit-h1"></select>
+          </label>
+          <label class="field">
+            <span>Ligne 2</span>
+            <select id="edit-l2"></select>
+          </label>
+          <label class="field">
+            <span>Pôle d'échange 2</span>
+            <select id="edit-h2"></select>
+          </label>
+          <label class="field">
+            <span>Ligne 3</span>
+            <select id="edit-l3"></select>
+          </label>
+        </div>
+
+        <div id="edit-preview" class="edit-preview"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-edit-random" class="btn-outline">🎲 Proposition valide</button>
+          <button type="button" id="btn-edit-save" class="btn-primary">Enregistrer ce trajet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

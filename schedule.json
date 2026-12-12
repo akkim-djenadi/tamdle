@@ -1,0 +1,3124 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "generatedAt": "2026-12-12T23:22:22.360Z",
+    "seed": "tramle-mtp-6mois-2026",
+    "startDate": "2026-12-13",
+    "endDate": "2027-06-13",
+    "totalDays": 183,
+    "networkVersion": "2026.2-gtfs"
+  },
+  "days": {
+    "2026-12-13": {
+      "puzzleNumber": 1,
+      "tram": [
+        "T1",
+        "place-de-leurope",
+        "T4",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "T1",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2026-12-14": {
+      "puzzleNumber": 2,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "B7",
+        "albert-1er",
+        "T4",
+        "garcia-lorca",
+        "B8"
+      ]
+    },
+    "2026-12-15": {
+      "puzzleNumber": 3,
+      "tram": [
+        "T4",
+        "peyrou",
+        "T5",
+        "gambetta",
+        "T3"
+      ],
+      "montpellierain": [
+        "T3",
+        "port-marianne",
+        "B16",
+        "charles-de-gaulle",
+        "B13"
+      ]
+    },
+    "2026-12-16": {
+      "puzzleNumber": 4,
+      "tram": [
+        "T1",
+        "corum",
+        "T2",
+        "rondelet",
+        "T4"
+      ],
+      "montpellierain": [
+        "T2",
+        "saint-lazare",
+        "B15",
+        "millenaire",
+        "B14"
+      ]
+    },
+    "2026-12-17": {
+      "puzzleNumber": 5,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "rives-du-lez",
+        "T1"
+      ],
+      "montpellierain": [
+        "T5",
+        "place-du-8-mai-1945",
+        "B11",
+        "gare-saint-roch",
+        "T4"
+      ]
+    },
+    "2026-12-18": {
+      "puzzleNumber": 6,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B6",
+        "occitanie",
+        "T1",
+        "chateau-do",
+        "B7"
+      ]
+    },
+    "2026-12-19": {
+      "puzzleNumber": 7,
+      "tram": [
+        "T3",
+        "port-marianne",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "B8",
+        "place-carnot",
+        "T3",
+        "tonnelles",
+        "B15"
+      ]
+    },
+    "2026-12-20": {
+      "puzzleNumber": 8,
+      "tram": [
+        "T1",
+        "boutonnet",
+        "T5",
+        "gambetta",
+        "T3"
+      ],
+      "montpellierain": [
+        "B10",
+        "boutonnet",
+        "T5",
+        "albert-1er",
+        "B6"
+      ]
+    },
+    "2026-12-21": {
+      "puzzleNumber": 9,
+      "tram": [
+        "T4",
+        "gare-saint-roch",
+        "T2",
+        "rondelet",
+        "T4"
+      ],
+      "montpellierain": [
+        "T4",
+        "place-de-leurope",
+        "B16",
+        "charles-de-gaulle",
+        "B13"
+      ]
+    },
+    "2026-12-22": {
+      "puzzleNumber": 10,
+      "tram": [
+        "T2",
+        "corum",
+        "T4",
+        "place-de-leurope",
+        "T1"
+      ],
+      "montpellierain": [
+        "T1",
+        "gare-sud-de-france",
+        "B15",
+        "millenaire",
+        "B14"
+      ]
+    },
+    "2026-12-23": {
+      "puzzleNumber": 11,
+      "tram": [
+        "T3",
+        "rives-du-lez",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "T2",
+        "rondelet",
+        "B11",
+        "gare-saint-roch",
+        "T3"
+      ]
+    },
+    "2026-12-24": {
+      "puzzleNumber": 12,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "observatoire",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "B6",
+        "peyrou",
+        "T5"
+      ]
+    },
+    "2026-12-25": {
+      "puzzleNumber": 13,
+      "tram": [
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "T3",
+        "hotel-du-departement",
+        "B7"
+      ]
+    },
+    "2026-12-26": {
+      "puzzleNumber": 14,
+      "tram": [
+        "T3",
+        "gambetta",
+        "T5",
+        "albert-1er",
+        "T4"
+      ],
+      "montpellierain": [
+        "B15",
+        "saint-eloi",
+        "T1",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2026-12-27": {
+      "puzzleNumber": 15,
+      "tram": [
+        "T4",
+        "rondelet",
+        "T2",
+        "comedie",
+        "T1"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "T4",
+        "garcia-lorca",
+        "B11"
+      ]
+    },
+    "2026-12-28": {
+      "puzzleNumber": 16,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "mosson",
+        "T3"
+      ],
+      "montpellierain": [
+        "B8",
+        "gare-saint-roch",
+        "T2",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2026-12-29": {
+      "puzzleNumber": 17,
+      "tram": [
+        "T2",
+        "corum",
+        "T4",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "T1",
+        "leon-blum",
+        "B14",
+        "millenaire",
+        "B15"
+      ]
+    },
+    "2026-12-30": {
+      "puzzleNumber": 18,
+      "tram": [
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3",
+        "rives-du-lez",
+        "T4"
+      ],
+      "montpellierain": [
+        "B7",
+        "albert-1er",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2026-12-31": {
+      "puzzleNumber": 19,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "B11",
+        "place-carnot",
+        "T3",
+        "rives-du-lez",
+        "T4"
+      ]
+    },
+    "2027-01-01": {
+      "puzzleNumber": 20,
+      "tram": [
+        "T3",
+        "observatoire",
+        "T4",
+        "place-de-leurope",
+        "T1"
+      ],
+      "montpellierain": [
+        "B6",
+        "chateau-do",
+        "T1",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-01-02": {
+      "puzzleNumber": 21,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "B14",
+        "place-de-leurope",
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2"
+      ]
+    },
+    "2027-01-03": {
+      "puzzleNumber": 22,
+      "tram": [
+        "T4",
+        "albert-1er",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "charles-de-gaulle",
+        "B15",
+        "tonnelles",
+        "T3"
+      ]
+    },
+    "2027-01-04": {
+      "puzzleNumber": 23,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "T4",
+        "rondelet",
+        "B11",
+        "garcia-lorca",
+        "B8"
+      ]
+    },
+    "2027-01-05": {
+      "puzzleNumber": 24,
+      "tram": [
+        "T1",
+        "mosson",
+        "T3",
+        "observatoire",
+        "T4"
+      ],
+      "montpellierain": [
+        "B7",
+        "albert-1er",
+        "B6",
+        "peyrou",
+        "T5"
+      ]
+    },
+    "2027-01-06": {
+      "puzzleNumber": 25,
+      "tram": [
+        "T2",
+        "corum",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "T2",
+        "gare-saint-roch",
+        "T1",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-01-07": {
+      "puzzleNumber": 26,
+      "tram": [
+        "T3",
+        "gambetta",
+        "T5",
+        "boutonnet",
+        "T1"
+      ],
+      "montpellierain": [
+        "B11",
+        "place-carnot",
+        "T3",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-01-08": {
+      "puzzleNumber": 27,
+      "tram": [
+        "T4",
+        "rondelet",
+        "T2",
+        "gare-saint-roch",
+        "T3"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2027-01-09": {
+      "puzzleNumber": 28,
+      "tram": [
+        "T1",
+        "place-de-leurope",
+        "T4",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "T5",
+        "saint-eloi",
+        "B15",
+        "millenaire",
+        "B14"
+      ]
+    },
+    "2027-01-10": {
+      "puzzleNumber": 29,
+      "tram": [
+        "T3",
+        "rives-du-lez",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "T1",
+        "corum",
+        "T4",
+        "rondelet",
+        "B11"
+      ]
+    },
+    "2027-01-11": {
+      "puzzleNumber": 30,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "observatoire",
+        "T4"
+      ],
+      "montpellierain": [
+        "B6",
+        "albert-1er",
+        "B7",
+        "hotel-du-departement",
+        "T3"
+      ]
+    },
+    "2027-01-12": {
+      "puzzleNumber": 31,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "corum",
+        "T1"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "T1",
+        "gare-saint-roch",
+        "B8"
+      ]
+    },
+    "2027-01-13": {
+      "puzzleNumber": 32,
+      "tram": [
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "T4",
+        "peyrou",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-01-14": {
+      "puzzleNumber": 33,
+      "tram": [
+        "T1",
+        "saint-eloi",
+        "T5",
+        "gambetta",
+        "T3"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "saint-lazare",
+        "B15"
+      ]
+    },
+    "2027-01-15": {
+      "puzzleNumber": 34,
+      "tram": [
+        "T4",
+        "rondelet",
+        "T2",
+        "corum",
+        "T4"
+      ],
+      "montpellierain": [
+        "B16",
+        "place-de-leurope",
+        "B14",
+        "millenaire",
+        "T1"
+      ]
+    },
+    "2027-01-16": {
+      "puzzleNumber": 35,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "port-marianne",
+        "T1"
+      ],
+      "montpellierain": [
+        "B7",
+        "hotel-du-departement",
+        "T3",
+        "place-carnot",
+        "B11"
+      ]
+    },
+    "2027-01-17": {
+      "puzzleNumber": 36,
+      "tram": [
+        "T3",
+        "observatoire",
+        "T4",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "B8",
+        "garcia-lorca",
+        "T4",
+        "corum",
+        "T2"
+      ]
+    },
+    "2027-01-18": {
+      "puzzleNumber": 37,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "rives-du-lez",
+        "T4"
+      ],
+      "montpellierain": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "leon-blum",
+        "B14"
+      ]
+    },
+    "2027-01-19": {
+      "puzzleNumber": 38,
+      "tram": [
+        "T4",
+        "corum",
+        "T2",
+        "comedie",
+        "T1"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "B15",
+        "charles-de-gaulle",
+        "B16"
+      ]
+    },
+    "2027-01-20": {
+      "puzzleNumber": 39,
+      "tram": [
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "B13",
+        "saint-lazare",
+        "T2",
+        "notre-dame-de-sablassou",
+        "BTA"
+      ]
+    },
+    "2027-01-21": {
+      "puzzleNumber": 40,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "observatoire",
+        "T3"
+      ],
+      "montpellierain": [
+        "B11",
+        "place-du-8-mai-1945",
+        "T5",
+        "peyrou",
+        "B6"
+      ]
+    },
+    "2027-01-22": {
+      "puzzleNumber": 41,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "T3",
+        "observatoire",
+        "T4",
+        "albert-1er",
+        "B7"
+      ]
+    },
+    "2027-01-23": {
+      "puzzleNumber": 42,
+      "tram": [
+        "T3",
+        "gambetta",
+        "T5",
+        "peyrou",
+        "T4"
+      ],
+      "montpellierain": [
+        "B16",
+        "place-de-leurope",
+        "B14",
+        "odysseum",
+        "T1"
+      ]
+    },
+    "2027-01-24": {
+      "puzzleNumber": 43,
+      "tram": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "mosson",
+        "T1"
+      ],
+      "montpellierain": [
+        "T2",
+        "gare-saint-roch",
+        "B8",
+        "garcia-lorca",
+        "B11"
+      ]
+    },
+    "2027-01-25": {
+      "puzzleNumber": 44,
+      "tram": [
+        "T2",
+        "corum",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "T5",
+        "saint-eloi",
+        "B15",
+        "tonnelles",
+        "B10"
+      ]
+    },
+    "2027-01-26": {
+      "puzzleNumber": 45,
+      "tram": [
+        "T1",
+        "place-de-leurope",
+        "T4",
+        "observatoire",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ]
+    },
+    "2027-01-27": {
+      "puzzleNumber": 46,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "T4",
+        "albert-1er",
+        "B7",
+        "chateau-do",
+        "B6"
+      ]
+    },
+    "2027-01-28": {
+      "puzzleNumber": 47,
+      "tram": [
+        "T3",
+        "gare-saint-roch",
+        "T2",
+        "rondelet",
+        "T4"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "charles-de-gaulle",
+        "B13"
+      ]
+    },
+    "2027-01-29": {
+      "puzzleNumber": 48,
+      "tram": [
+        "T1",
+        "mosson",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "B8",
+        "place-carnot",
+        "T3",
+        "gambetta",
+        "T5"
+      ]
+    },
+    "2027-01-30": {
+      "puzzleNumber": 49,
+      "tram": [
+        "T4",
+        "peyrou",
+        "T5",
+        "saint-eloi",
+        "T1"
+      ],
+      "montpellierain": [
+        "T1",
+        "odysseum",
+        "B14",
+        "millenaire",
+        "B15"
+      ]
+    },
+    "2027-01-31": {
+      "puzzleNumber": 50,
+      "tram": [
+        "T2",
+        "corum",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "B6",
+        "peyrou",
+        "T4",
+        "rondelet",
+        "B11"
+      ]
+    },
+    "2027-02-01": {
+      "puzzleNumber": 51,
+      "tram": [
+        "T3",
+        "observatoire",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "B16",
+        "port-marianne",
+        "T1",
+        "comedie",
+        "T2"
+      ]
+    },
+    "2027-02-02": {
+      "puzzleNumber": 52,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "place-de-leurope",
+        "T4"
+      ],
+      "montpellierain": [
+        "B11",
+        "place-du-8-mai-1945",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-02-03": {
+      "puzzleNumber": 53,
+      "tram": [
+        "T1",
+        "rives-du-lez",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "B13",
+        "saint-lazare",
+        "T2",
+        "gare-saint-roch",
+        "B8"
+      ]
+    },
+    "2027-02-04": {
+      "puzzleNumber": 54,
+      "tram": [
+        "T4",
+        "gare-saint-roch",
+        "T2",
+        "comedie",
+        "T1"
+      ],
+      "montpellierain": [
+        "T5",
+        "gambetta",
+        "T3",
+        "hotel-du-departement",
+        "B7"
+      ]
+    },
+    "2027-02-05": {
+      "puzzleNumber": 55,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T1",
+        "mosson",
+        "T3"
+      ],
+      "montpellierain": [
+        "T1",
+        "leon-blum",
+        "B14",
+        "place-de-leurope",
+        "BTA"
+      ]
+    },
+    "2027-02-06": {
+      "puzzleNumber": 56,
+      "tram": [
+        "T3",
+        "observatoire",
+        "T4",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "B8",
+        "garcia-lorca",
+        "T4",
+        "peyrou",
+        "B6"
+      ]
+    },
+    "2027-02-07": {
+      "puzzleNumber": 57,
+      "tram": [
+        "T1",
+        "saint-eloi",
+        "T5",
+        "albert-1er",
+        "T4"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "sabines",
+        "B15"
+      ]
+    },
+    "2027-02-08": {
+      "puzzleNumber": 58,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "T3",
+        "place-carnot",
+        "B11"
+      ]
+    },
+    "2027-02-09": {
+      "puzzleNumber": 59,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "rives-du-lez",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "B6",
+        "chateau-do",
+        "B7"
+      ]
+    },
+    "2027-02-10": {
+      "puzzleNumber": 60,
+      "tram": [
+        "T4",
+        "place-de-leurope",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "B15",
+        "gare-sud-de-france",
+        "T1",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-02-11": {
+      "puzzleNumber": 61,
+      "tram": [
+        "T1",
+        "comedie",
+        "T2",
+        "corum",
+        "T4"
+      ],
+      "montpellierain": [
+        "T3",
+        "observatoire",
+        "T4",
+        "place-de-leurope",
+        "B14"
+      ]
+    },
+    "2027-02-12": {
+      "puzzleNumber": 62,
+      "tram": [
+        "T3",
+        "port-marianne",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "T2",
+        "rondelet",
+        "B11",
+        "place-carnot",
+        "B8"
+      ]
+    },
+    "2027-02-13": {
+      "puzzleNumber": 63,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B6",
+        "albert-1er",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-02-14": {
+      "puzzleNumber": 64,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "rives-du-lez",
+        "T1"
+      ],
+      "montpellierain": [
+        "B7",
+        "hotel-du-departement",
+        "T3",
+        "mosson",
+        "T1"
+      ]
+    },
+    "2027-02-15": {
+      "puzzleNumber": 65,
+      "tram": [
+        "T4",
+        "albert-1er",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "B16",
+        "charles-de-gaulle",
+        "B15",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2027-02-16": {
+      "puzzleNumber": 66,
+      "tram": [
+        "T1",
+        "place-de-leurope",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "rondelet",
+        "B11"
+      ]
+    },
+    "2027-02-17": {
+      "puzzleNumber": 67,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "B14",
+        "leon-blum",
+        "T1",
+        "chateau-do",
+        "B6"
+      ]
+    },
+    "2027-02-18": {
+      "puzzleNumber": 68,
+      "tram": [
+        "T3",
+        "gare-saint-roch",
+        "T2",
+        "corum",
+        "T4"
+      ],
+      "montpellierain": [
+        "T5",
+        "peyrou",
+        "T4",
+        "garcia-lorca",
+        "B8"
+      ]
+    },
+    "2027-02-19": {
+      "puzzleNumber": 69,
+      "tram": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "port-marianne",
+        "T1"
+      ],
+      "montpellierain": [
+        "T1",
+        "rives-du-lez",
+        "T3",
+        "tonnelles",
+        "B10"
+      ]
+    },
+    "2027-02-20": {
+      "puzzleNumber": 70,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "B16",
+        "charles-de-gaulle",
+        "B15",
+        "sabines",
+        "T2"
+      ]
+    },
+    "2027-02-21": {
+      "puzzleNumber": 71,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "B8",
+        "place-carnot",
+        "B11",
+        "place-du-8-mai-1945",
+        "T5"
+      ]
+    },
+    "2027-02-22": {
+      "puzzleNumber": 72,
+      "tram": [
+        "T1",
+        "mosson",
+        "T3",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "B6",
+        "albert-1er",
+        "T4"
+      ]
+    },
+    "2027-02-23": {
+      "puzzleNumber": 73,
+      "tram": [
+        "T2",
+        "corum",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B14",
+        "odysseum",
+        "T1",
+        "gare-sud-de-france",
+        "B15"
+      ]
+    },
+    "2027-02-24": {
+      "puzzleNumber": 74,
+      "tram": [
+        "T3",
+        "port-marianne",
+        "T1",
+        "place-de-leurope",
+        "T4"
+      ],
+      "montpellierain": [
+        "T3",
+        "hotel-du-departement",
+        "B7",
+        "chateau-do",
+        "B6"
+      ]
+    },
+    "2027-02-25": {
+      "puzzleNumber": 75,
+      "tram": [
+        "T4",
+        "albert-1er",
+        "T5",
+        "gambetta",
+        "T3"
+      ],
+      "montpellierain": [
+        "T2",
+        "sabines",
+        "B15",
+        "tonnelles",
+        "B10"
+      ]
+    },
+    "2027-02-26": {
+      "puzzleNumber": 76,
+      "tram": [
+        "T1",
+        "rives-du-lez",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "B16",
+        "charles-de-gaulle",
+        "B13"
+      ]
+    },
+    "2027-02-27": {
+      "puzzleNumber": 77,
+      "tram": [
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "B8",
+        "gare-saint-roch",
+        "B11",
+        "place-du-8-mai-1945",
+        "T5"
+      ]
+    },
+    "2027-02-28": {
+      "puzzleNumber": 78,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "mosson",
+        "T1"
+      ],
+      "montpellierain": [
+        "B14",
+        "millenaire",
+        "T1",
+        "rives-du-lez",
+        "T4"
+      ]
+    },
+    "2027-03-01": {
+      "puzzleNumber": 79,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "B11",
+        "rondelet",
+        "T2",
+        "notre-dame-de-sablassou",
+        "BTA"
+      ]
+    },
+    "2027-03-02": {
+      "puzzleNumber": 80,
+      "tram": [
+        "T1",
+        "port-marianne",
+        "T3",
+        "observatoire",
+        "T4"
+      ],
+      "montpellierain": [
+        "B6",
+        "chateau-do",
+        "B7",
+        "hotel-du-departement",
+        "T3"
+      ]
+    },
+    "2027-03-03": {
+      "puzzleNumber": 81,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "T5",
+        "boutonnet",
+        "B10",
+        "tonnelles",
+        "B15"
+      ]
+    },
+    "2027-03-04": {
+      "puzzleNumber": 82,
+      "tram": [
+        "T3",
+        "rives-du-lez",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "T1",
+        "leon-blum",
+        "B14",
+        "place-de-leurope",
+        "B16"
+      ]
+    },
+    "2027-03-05": {
+      "puzzleNumber": 83,
+      "tram": [
+        "T4",
+        "peyrou",
+        "T5",
+        "boutonnet",
+        "T1"
+      ],
+      "montpellierain": [
+        "T2",
+        "corum",
+        "T4",
+        "garcia-lorca",
+        "B8"
+      ]
+    },
+    "2027-03-06": {
+      "puzzleNumber": 84,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "B16",
+        "charles-de-gaulle",
+        "B13",
+        "occitanie",
+        "B6"
+      ]
+    },
+    "2027-03-07": {
+      "puzzleNumber": 85,
+      "tram": [
+        "T1",
+        "gare-saint-roch",
+        "T2",
+        "corum",
+        "T4"
+      ],
+      "montpellierain": [
+        "B15",
+        "saint-eloi",
+        "T1",
+        "odysseum",
+        "B14"
+      ]
+    },
+    "2027-03-08": {
+      "puzzleNumber": 86,
+      "tram": [
+        "T3",
+        "observatoire",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B8",
+        "place-carnot",
+        "T3",
+        "hotel-du-departement",
+        "B7"
+      ]
+    },
+    "2027-03-09": {
+      "puzzleNumber": 87,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "B6",
+        "peyrou",
+        "T5",
+        "place-du-8-mai-1945",
+        "B11"
+      ]
+    },
+    "2027-03-10": {
+      "puzzleNumber": 88,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "rives-du-lez",
+        "T4"
+      ],
+      "montpellierain": [
+        "T4",
+        "corum",
+        "T2",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2027-03-11": {
+      "puzzleNumber": 89,
+      "tram": [
+        "T4",
+        "albert-1er",
+        "T5",
+        "boutonnet",
+        "T1"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "B15",
+        "millenaire",
+        "T1"
+      ]
+    },
+    "2027-03-12": {
+      "puzzleNumber": 90,
+      "tram": [
+        "T1",
+        "place-de-leurope",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "B16",
+        "port-marianne",
+        "T3"
+      ]
+    },
+    "2027-03-13": {
+      "puzzleNumber": 91,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "mosson",
+        "T3"
+      ],
+      "montpellierain": [
+        "B7",
+        "chateau-do",
+        "T1",
+        "leon-blum",
+        "B14"
+      ]
+    },
+    "2027-03-14": {
+      "puzzleNumber": 92,
+      "tram": [
+        "T4",
+        "observatoire",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "B11",
+        "rondelet",
+        "T4",
+        "garcia-lorca",
+        "B8"
+      ]
+    },
+    "2027-03-15": {
+      "puzzleNumber": 93,
+      "tram": [
+        "T1",
+        "saint-eloi",
+        "T5",
+        "peyrou",
+        "T4"
+      ],
+      "montpellierain": [
+        "B13",
+        "charles-de-gaulle",
+        "B15",
+        "saint-eloi",
+        "T5"
+      ]
+    },
+    "2027-03-16": {
+      "puzzleNumber": 94,
+      "tram": [
+        "T3",
+        "port-marianne",
+        "T1",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "T3",
+        "gambetta",
+        "T5",
+        "peyrou",
+        "B6"
+      ]
+    },
+    "2027-03-17": {
+      "puzzleNumber": 95,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "place-de-leurope",
+        "T1"
+      ],
+      "montpellierain": [
+        "B14",
+        "odysseum",
+        "T1",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-03-18": {
+      "puzzleNumber": 96,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T3",
+        "rives-du-lez",
+        "T4"
+      ],
+      "montpellierain": [
+        "B8",
+        "gare-saint-roch",
+        "T2",
+        "sabines",
+        "B15"
+      ]
+    },
+    "2027-03-19": {
+      "puzzleNumber": 97,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "B16",
+        "port-marianne",
+        "T3",
+        "hotel-du-departement",
+        "B7"
+      ]
+    },
+    "2027-03-20": {
+      "puzzleNumber": 98,
+      "tram": [
+        "T4",
+        "rondelet",
+        "T2",
+        "corum",
+        "T1"
+      ],
+      "montpellierain": [
+        "B11",
+        "rondelet",
+        "T4",
+        "place-de-leurope",
+        "BTA"
+      ]
+    },
+    "2027-03-21": {
+      "puzzleNumber": 99,
+      "tram": [
+        "T3",
+        "rives-du-lez",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B13",
+        "saint-lazare",
+        "B15",
+        "gare-sud-de-france",
+        "T1"
+      ]
+    },
+    "2027-03-22": {
+      "puzzleNumber": 100,
+      "tram": [
+        "T1",
+        "port-marianne",
+        "T3",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B6",
+        "peyrou",
+        "T5",
+        "gambetta",
+        "T3"
+      ]
+    },
+    "2027-03-23": {
+      "puzzleNumber": 101,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "place-de-leurope",
+        "T4"
+      ],
+      "montpellierain": [
+        "B10",
+        "boutonnet",
+        "T1",
+        "odysseum",
+        "B14"
+      ]
+    },
+    "2027-03-24": {
+      "puzzleNumber": 102,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "observatoire",
+        "T3"
+      ],
+      "montpellierain": [
+        "B8",
+        "gare-saint-roch",
+        "T2",
+        "charles-de-gaulle",
+        "B16"
+      ]
+    },
+    "2027-03-25": {
+      "puzzleNumber": 103,
+      "tram": [
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "B7",
+        "albert-1er",
+        "B6",
+        "occitanie",
+        "B13"
+      ]
+    },
+    "2027-03-26": {
+      "puzzleNumber": 104,
+      "tram": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "T4",
+        "corum",
+        "T2"
+      ]
+    },
+    "2027-03-27": {
+      "puzzleNumber": 105,
+      "tram": [
+        "T1",
+        "boutonnet",
+        "T5",
+        "peyrou",
+        "T4"
+      ],
+      "montpellierain": [
+        "B11",
+        "place-du-8-mai-1945",
+        "T5",
+        "saint-eloi",
+        "B15"
+      ]
+    },
+    "2027-03-28": {
+      "puzzleNumber": 106,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T4",
+        "observatoire",
+        "T3"
+      ],
+      "montpellierain": [
+        "B16",
+        "port-marianne",
+        "T3",
+        "mosson",
+        "T1"
+      ]
+    },
+    "2027-03-29": {
+      "puzzleNumber": 107,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "T4",
+        "peyrou",
+        "B6",
+        "chateau-do",
+        "B7"
+      ]
+    },
+    "2027-03-30": {
+      "puzzleNumber": 108,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1"
+      ],
+      "montpellierain": [
+        "B15",
+        "sabines",
+        "T2",
+        "notre-dame-de-sablassou",
+        "BTA"
+      ]
+    },
+    "2027-03-31": {
+      "puzzleNumber": 109,
+      "tram": [
+        "T4",
+        "corum",
+        "T2",
+        "rondelet",
+        "T4"
+      ],
+      "montpellierain": [
+        "T3",
+        "observatoire",
+        "T4",
+        "garcia-lorca",
+        "B8"
+      ]
+    },
+    "2027-04-01": {
+      "puzzleNumber": 110,
+      "tram": [
+        "T3",
+        "port-marianne",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "B14",
+        "odysseum",
+        "T1",
+        "occitanie",
+        "B6"
+      ]
+    },
+    "2027-04-02": {
+      "puzzleNumber": 111,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B10",
+        "boutonnet",
+        "T5",
+        "place-du-8-mai-1945",
+        "B11"
+      ]
+    },
+    "2027-04-03": {
+      "puzzleNumber": 112,
+      "tram": [
+        "T1",
+        "albert-1er",
+        "T5",
+        "gambetta",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "charles-de-gaulle",
+        "B16",
+        "port-marianne",
+        "T3"
+      ]
+    },
+    "2027-04-04": {
+      "puzzleNumber": 113,
+      "tram": [
+        "T2",
+        "corum",
+        "T1",
+        "place-de-leurope",
+        "T4"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "comedie",
+        "T1"
+      ]
+    },
+    "2027-04-05": {
+      "puzzleNumber": 114,
+      "tram": [
+        "T4",
+        "observatoire",
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1"
+      ],
+      "montpellierain": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "hotel-du-departement",
+        "B7"
+      ]
+    },
+    "2027-04-06": {
+      "puzzleNumber": 115,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "B14",
+        "millenaire",
+        "B15",
+        "saint-eloi",
+        "T5"
+      ]
+    },
+    "2027-04-07": {
+      "puzzleNumber": 116,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "B8",
+        "gare-saint-roch",
+        "T1",
+        "chateau-do",
+        "B6"
+      ]
+    },
+    "2027-04-08": {
+      "puzzleNumber": 117,
+      "tram": [
+        "T1",
+        "comedie",
+        "T2",
+        "gare-saint-roch",
+        "T4"
+      ],
+      "montpellierain": [
+        "T3",
+        "observatoire",
+        "T4",
+        "rondelet",
+        "B11"
+      ]
+    },
+    "2027-04-09": {
+      "puzzleNumber": 118,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "rives-du-lez",
+        "T3"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "charles-de-gaulle",
+        "B16"
+      ]
+    },
+    "2027-04-10": {
+      "puzzleNumber": 119,
+      "tram": [
+        "T3",
+        "gambetta",
+        "T5",
+        "saint-eloi",
+        "T1"
+      ],
+      "montpellierain": [
+        "T5",
+        "place-du-8-mai-1945",
+        "B11",
+        "place-carnot",
+        "B8"
+      ]
+    },
+    "2027-04-11": {
+      "puzzleNumber": 120,
+      "tram": [
+        "T4",
+        "place-de-leurope",
+        "T1",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "B7",
+        "albert-1er",
+        "T1",
+        "gare-sud-de-france",
+        "B15"
+      ]
+    },
+    "2027-04-12": {
+      "puzzleNumber": 121,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "observatoire",
+        "T4"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "T3",
+        "rives-du-lez",
+        "T4"
+      ]
+    },
+    "2027-04-13": {
+      "puzzleNumber": 122,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "T2",
+        "sabines",
+        "B15",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2027-04-14": {
+      "puzzleNumber": 123,
+      "tram": [
+        "T1",
+        "gare-saint-roch",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B14",
+        "leon-blum",
+        "T1",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-04-15": {
+      "puzzleNumber": 124,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "T3",
+        "gambetta",
+        "T5",
+        "place-du-8-mai-1945",
+        "B11"
+      ]
+    },
+    "2027-04-16": {
+      "puzzleNumber": 125,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "port-marianne",
+        "T1"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "T4",
+        "gare-saint-roch",
+        "B8"
+      ]
+    },
+    "2027-04-17": {
+      "puzzleNumber": 126,
+      "tram": [
+        "T4",
+        "albert-1er",
+        "T5",
+        "peyrou",
+        "T4"
+      ],
+      "montpellierain": [
+        "B6",
+        "chateau-do",
+        "B7",
+        "albert-1er",
+        "T1"
+      ]
+    },
+    "2027-04-18": {
+      "puzzleNumber": 127,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "B15",
+        "sabines",
+        "T2"
+      ]
+    },
+    "2027-04-19": {
+      "puzzleNumber": 128,
+      "tram": [
+        "T1",
+        "place-de-leurope",
+        "T4",
+        "rives-du-lez",
+        "T3"
+      ],
+      "montpellierain": [
+        "B11",
+        "place-carnot",
+        "B8",
+        "garcia-lorca",
+        "T4"
+      ]
+    },
+    "2027-04-20": {
+      "puzzleNumber": 129,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "T1",
+        "odysseum",
+        "B14"
+      ]
+    },
+    "2027-04-21": {
+      "puzzleNumber": 130,
+      "tram": [
+        "T4",
+        "observatoire",
+        "T3",
+        "mosson",
+        "T1"
+      ],
+      "montpellierain": [
+        "B16",
+        "charles-de-gaulle",
+        "T2",
+        "notre-dame-de-sablassou",
+        "BTA"
+      ]
+    },
+    "2027-04-22": {
+      "puzzleNumber": 131,
+      "tram": [
+        "T3",
+        "gare-saint-roch",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B15",
+        "saint-eloi",
+        "T5",
+        "peyrou",
+        "B6"
+      ]
+    },
+    "2027-04-23": {
+      "puzzleNumber": 132,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "rives-du-lez",
+        "T4"
+      ],
+      "montpellierain": [
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3",
+        "tonnelles",
+        "B10"
+      ]
+    },
+    "2027-04-24": {
+      "puzzleNumber": 133,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "B8",
+        "gare-saint-roch",
+        "T4",
+        "albert-1er",
+        "B7"
+      ]
+    },
+    "2027-04-25": {
+      "puzzleNumber": 134,
+      "tram": [
+        "T1",
+        "albert-1er",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "T2",
+        "comedie",
+        "T1",
+        "leon-blum",
+        "B14"
+      ]
+    },
+    "2027-04-26": {
+      "puzzleNumber": 135,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "mosson",
+        "T1"
+      ],
+      "montpellierain": [
+        "B14",
+        "millenaire",
+        "B15",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2027-04-27": {
+      "puzzleNumber": 136,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-04-28": {
+      "puzzleNumber": 137,
+      "tram": [
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "B8",
+        "garcia-lorca",
+        "B11",
+        "place-du-8-mai-1945",
+        "T5"
+      ]
+    },
+    "2027-04-29": {
+      "puzzleNumber": 138,
+      "tram": [
+        "T1",
+        "boutonnet",
+        "T5",
+        "albert-1er",
+        "T4"
+      ],
+      "montpellierain": [
+        "B10",
+        "boutonnet",
+        "T5",
+        "gambetta",
+        "T3"
+      ]
+    },
+    "2027-04-30": {
+      "puzzleNumber": 139,
+      "tram": [
+        "T2",
+        "corum",
+        "T4",
+        "rives-du-lez",
+        "T3"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "corum",
+        "T4"
+      ]
+    },
+    "2027-05-01": {
+      "puzzleNumber": 140,
+      "tram": [
+        "T4",
+        "observatoire",
+        "T3",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B6",
+        "occitanie",
+        "T1",
+        "leon-blum",
+        "B14"
+      ]
+    },
+    "2027-05-02": {
+      "puzzleNumber": 141,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "mosson",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "saint-lazare",
+        "B15",
+        "tonnelles",
+        "B10"
+      ]
+    },
+    "2027-05-03": {
+      "puzzleNumber": 142,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "place-de-leurope",
+        "T1"
+      ],
+      "montpellierain": [
+        "T3",
+        "observatoire",
+        "T4",
+        "place-de-leurope",
+        "B16"
+      ]
+    },
+    "2027-05-04": {
+      "puzzleNumber": 143,
+      "tram": [
+        "T1",
+        "port-marianne",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "T2",
+        "rondelet",
+        "B11",
+        "gare-saint-roch",
+        "B8"
+      ]
+    },
+    "2027-05-05": {
+      "puzzleNumber": 144,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "T5",
+        "peyrou",
+        "B6",
+        "chateau-do",
+        "B7"
+      ]
+    },
+    "2027-05-06": {
+      "puzzleNumber": 145,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "rives-du-lez",
+        "T3"
+      ],
+      "montpellierain": [
+        "B14",
+        "odysseum",
+        "T1",
+        "corum",
+        "T4"
+      ]
+    },
+    "2027-05-07": {
+      "puzzleNumber": 146,
+      "tram": [
+        "T4",
+        "albert-1er",
+        "T5",
+        "saint-eloi",
+        "T1"
+      ],
+      "montpellierain": [
+        "B15",
+        "saint-eloi",
+        "T5",
+        "gambetta",
+        "T3"
+      ]
+    },
+    "2027-05-08": {
+      "puzzleNumber": 147,
+      "tram": [
+        "T3",
+        "gare-saint-roch",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "B16",
+        "charles-de-gaulle",
+        "B13",
+        "saint-lazare",
+        "T2"
+      ]
+    },
+    "2027-05-09": {
+      "puzzleNumber": 148,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "B8",
+        "garcia-lorca",
+        "T4",
+        "rondelet",
+        "B11"
+      ]
+    },
+    "2027-05-10": {
+      "puzzleNumber": 149,
+      "tram": [
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3",
+        "observatoire",
+        "T4"
+      ],
+      "montpellierain": [
+        "T2",
+        "sabines",
+        "B15",
+        "millenaire",
+        "B14"
+      ]
+    },
+    "2027-05-11": {
+      "puzzleNumber": 150,
+      "tram": [
+        "T2",
+        "comedie",
+        "T1",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "B13",
+        "occitanie",
+        "B6",
+        "albert-1er",
+        "B7"
+      ]
+    },
+    "2027-05-12": {
+      "puzzleNumber": 151,
+      "tram": [
+        "T3",
+        "rives-du-lez",
+        "T4",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "T3",
+        "port-marianne",
+        "B16",
+        "place-de-leurope",
+        "BTA"
+      ]
+    },
+    "2027-05-13": {
+      "puzzleNumber": 152,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "place-de-leurope",
+        "T4"
+      ],
+      "montpellierain": [
+        "B10",
+        "boutonnet",
+        "T5",
+        "peyrou",
+        "B6"
+      ]
+    },
+    "2027-05-14": {
+      "puzzleNumber": 153,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "peyrou",
+        "T5"
+      ],
+      "montpellierain": [
+        "B14",
+        "leon-blum",
+        "T1",
+        "comedie",
+        "T2"
+      ]
+    },
+    "2027-05-15": {
+      "puzzleNumber": 154,
+      "tram": [
+        "T4",
+        "observatoire",
+        "T3",
+        "port-marianne",
+        "T1"
+      ],
+      "montpellierain": [
+        "B8",
+        "place-carnot",
+        "T3",
+        "observatoire",
+        "T4"
+      ]
+    },
+    "2027-05-16": {
+      "puzzleNumber": 155,
+      "tram": [
+        "T1",
+        "comedie",
+        "T2",
+        "gare-saint-roch",
+        "T3"
+      ],
+      "montpellierain": [
+        "T5",
+        "saint-eloi",
+        "B15",
+        "saint-lazare",
+        "B13"
+      ]
+    },
+    "2027-05-17": {
+      "puzzleNumber": 156,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "B11",
+        "garcia-lorca",
+        "T4",
+        "albert-1er",
+        "B7"
+      ]
+    },
+    "2027-05-18": {
+      "puzzleNumber": 157,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "BTA",
+        "notre-dame-de-sablassou",
+        "T2",
+        "corum",
+        "T1"
+      ]
+    },
+    "2027-05-19": {
+      "puzzleNumber": 158,
+      "tram": [
+        "T5",
+        "saint-eloi",
+        "T1",
+        "rives-du-lez",
+        "T4"
+      ],
+      "montpellierain": [
+        "B6",
+        "peyrou",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-05-20": {
+      "puzzleNumber": 159,
+      "tram": [
+        "T4",
+        "gare-saint-roch",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "B7",
+        "chateau-do",
+        "T1",
+        "gare-sud-de-france",
+        "B15"
+      ]
+    },
+    "2027-05-21": {
+      "puzzleNumber": 160,
+      "tram": [
+        "T2",
+        "corum",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "T3",
+        "port-marianne",
+        "B16",
+        "place-de-leurope",
+        "B14"
+      ]
+    },
+    "2027-05-22": {
+      "puzzleNumber": 161,
+      "tram": [
+        "T5",
+        "peyrou",
+        "T4",
+        "place-de-leurope",
+        "T1"
+      ],
+      "montpellierain": [
+        "B13",
+        "saint-lazare",
+        "B15",
+        "sabines",
+        "T2"
+      ]
+    },
+    "2027-05-23": {
+      "puzzleNumber": 162,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "T4",
+        "rondelet",
+        "B11",
+        "place-carnot",
+        "B8"
+      ]
+    },
+    "2027-05-24": {
+      "puzzleNumber": 163,
+      "tram": [
+        "T1",
+        "comedie",
+        "T2",
+        "rondelet",
+        "T4"
+      ],
+      "montpellierain": [
+        "B14",
+        "leon-blum",
+        "T1",
+        "rives-du-lez",
+        "T3"
+      ]
+    },
+    "2027-05-25": {
+      "puzzleNumber": 164,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "rives-du-lez",
+        "T3"
+      ],
+      "montpellierain": [
+        "B10",
+        "tonnelles",
+        "T3",
+        "gambetta",
+        "T5"
+      ]
+    },
+    "2027-05-26": {
+      "puzzleNumber": 165,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T1",
+        "boutonnet",
+        "T5"
+      ],
+      "montpellierain": [
+        "B7",
+        "chateau-do",
+        "B6",
+        "occitanie",
+        "B13"
+      ]
+    },
+    "2027-05-27": {
+      "puzzleNumber": 166,
+      "tram": [
+        "T4",
+        "observatoire",
+        "T3",
+        "rives-du-lez",
+        "T1"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "B16",
+        "charles-de-gaulle",
+        "B15"
+      ]
+    },
+    "2027-05-28": {
+      "puzzleNumber": 167,
+      "tram": [
+        "T2",
+        "corum",
+        "T4",
+        "rondelet",
+        "T2"
+      ],
+      "montpellierain": [
+        "B8",
+        "garcia-lorca",
+        "B11",
+        "gare-saint-roch",
+        "T4"
+      ]
+    },
+    "2027-05-29": {
+      "puzzleNumber": 168,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "B15",
+        "gare-sud-de-france",
+        "T1",
+        "comedie",
+        "T2"
+      ]
+    },
+    "2027-05-30": {
+      "puzzleNumber": 169,
+      "tram": [
+        "T1",
+        "gare-saint-roch",
+        "T3",
+        "gambetta",
+        "T5"
+      ],
+      "montpellierain": [
+        "T3",
+        "gambetta",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-05-31": {
+      "puzzleNumber": 170,
+      "tram": [
+        "T4",
+        "place-de-leurope",
+        "T1",
+        "comedie",
+        "T2"
+      ],
+      "montpellierain": [
+        "T4",
+        "albert-1er",
+        "B6",
+        "chateau-do",
+        "B7"
+      ]
+    },
+    "2027-06-01": {
+      "puzzleNumber": 171,
+      "tram": [
+        "T2",
+        "corum",
+        "T4",
+        "observatoire",
+        "T3"
+      ],
+      "montpellierain": [
+        "B13",
+        "saint-lazare",
+        "T2",
+        "sabines",
+        "B15"
+      ]
+    },
+    "2027-06-02": {
+      "puzzleNumber": 172,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "saint-eloi",
+        "T5"
+      ],
+      "montpellierain": [
+        "B7",
+        "hotel-du-departement",
+        "T3",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-06-03": {
+      "puzzleNumber": 173,
+      "tram": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "moulares-hotel-de-ville",
+        "T1"
+      ],
+      "montpellierain": [
+        "B11",
+        "rondelet",
+        "T4",
+        "gare-saint-roch",
+        "B8"
+      ]
+    },
+    "2027-06-04": {
+      "puzzleNumber": 174,
+      "tram": [
+        "T5",
+        "albert-1er",
+        "T4",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "T1",
+        "millenaire",
+        "B14"
+      ]
+    },
+    "2027-06-05": {
+      "puzzleNumber": 175,
+      "tram": [
+        "T3",
+        "port-marianne",
+        "T1",
+        "mosson",
+        "T3"
+      ],
+      "montpellierain": [
+        "B15",
+        "saint-eloi",
+        "T5",
+        "boutonnet",
+        "B10"
+      ]
+    },
+    "2027-06-06": {
+      "puzzleNumber": 176,
+      "tram": [
+        "T1",
+        "albert-1er",
+        "T5",
+        "peyrou",
+        "T4"
+      ],
+      "montpellierain": [
+        "T4",
+        "peyrou",
+        "B6",
+        "occitanie",
+        "B13"
+      ]
+    },
+    "2027-06-07": {
+      "puzzleNumber": 177,
+      "tram": [
+        "T2",
+        "rondelet",
+        "T4",
+        "gare-saint-roch",
+        "T2"
+      ],
+      "montpellierain": [
+        "B8",
+        "place-carnot",
+        "T3",
+        "port-marianne",
+        "B16"
+      ]
+    },
+    "2027-06-08": {
+      "puzzleNumber": 178,
+      "tram": [
+        "T5",
+        "gambetta",
+        "T3",
+        "rives-du-lez",
+        "T1"
+      ],
+      "montpellierain": [
+        "B11",
+        "gare-saint-roch",
+        "T2",
+        "notre-dame-de-sablassou",
+        "BTA"
+      ]
+    },
+    "2027-06-09": {
+      "puzzleNumber": 179,
+      "tram": [
+        "T4",
+        "place-de-leurope",
+        "T1",
+        "moulares-hotel-de-ville",
+        "T3"
+      ],
+      "montpellierain": [
+        "B14",
+        "odysseum",
+        "T1",
+        "mosson",
+        "T3"
+      ]
+    },
+    "2027-06-10": {
+      "puzzleNumber": 180,
+      "tram": [
+        "T2",
+        "gare-saint-roch",
+        "T4",
+        "albert-1er",
+        "T5"
+      ],
+      "montpellierain": [
+        "B7",
+        "albert-1er",
+        "T5",
+        "place-du-8-mai-1945",
+        "B11"
+      ]
+    },
+    "2027-06-11": {
+      "puzzleNumber": 181,
+      "tram": [
+        "T3",
+        "mosson",
+        "T1",
+        "port-marianne",
+        "T3"
+      ],
+      "montpellierain": [
+        "T4",
+        "observatoire",
+        "T3",
+        "tonnelles",
+        "B10"
+      ]
+    },
+    "2027-06-12": {
+      "puzzleNumber": 182,
+      "tram": [
+        "T5",
+        "boutonnet",
+        "T1",
+        "corum",
+        "T2"
+      ],
+      "montpellierain": [
+        "T2",
+        "charles-de-gaulle",
+        "B13",
+        "saint-lazare",
+        "B15"
+      ]
+    },
+    "2027-06-13": {
+      "puzzleNumber": 183,
+      "tram": [
+        "T4",
+        "rives-du-lez",
+        "T3",
+        "observatoire",
+        "T4"
+      ],
+      "montpellierain": [
+        "BTA",
+        "place-de-leurope",
+        "B14",
+        "leon-blum",
+        "T1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "tramle-montpellier",
+  "version": "1.0.0",
+  "description": "Tramle Montpellier — Jeu quotidien inspiré de Subwaydle et Wordle sur le réseau TaM de Montpellier",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "generate:schedule": "node scripts/generate-schedule.mjs",
+    "test": "node --test tests/game.test.mjs"
+  }
+}

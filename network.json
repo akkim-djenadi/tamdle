@@ -1,0 +1,838 @@
+{
+  "metadata": {
+    "network": "TaM - Transports de Montpellier Méditerranée Métropole",
+    "city": "Montpellier",
+    "version": "2026.2-gtfs",
+    "source": "Open Data Montpellier Méditerranée Métropole (https://data.montpellier3m.fr) via akkim-djenadi/tram-montpellier-pwa",
+    "description": "5 lignes de tramway (T1-T5), 10 lignes de bus & BusTram majeures et 30 pôles d'échange issus du GTFS officiel"
+  },
+  "lines": [
+    {
+      "id": "T1",
+      "gtfsId": "1",
+      "code": "T1",
+      "name": "Tramway Ligne 1",
+      "type": "tram",
+      "terminus": "Mosson ↔ Gare Sud de France",
+      "color": "#005CA9",
+      "textColor": "#FFFFFF",
+      "theme": "Air · Hirondelles"
+    },
+    {
+      "id": "T2",
+      "gtfsId": "2",
+      "code": "T2",
+      "name": "Tramway Ligne 2",
+      "type": "tram",
+      "terminus": "St-Jean de Védas Centre ↔ Jacou",
+      "color": "#EF7D00",
+      "textColor": "#FFFFFF",
+      "theme": "Terre · Fleurs"
+    },
+    {
+      "id": "T3",
+      "gtfsId": "3",
+      "code": "T3",
+      "name": "Tramway Ligne 3",
+      "type": "tram",
+      "terminus": "Juvignac ↔ Lattes / Pérols",
+      "color": "#C8D400",
+      "textColor": "#000000",
+      "theme": "Eau · Fonds marins"
+    },
+    {
+      "id": "T4",
+      "gtfsId": "4",
+      "code": "T4",
+      "name": "Tramway Ligne 4",
+      "type": "tram",
+      "terminus": "Garcia Lorca ↔ Garcia Lorca",
+      "color": "#4B2A0E",
+      "textColor": "#FFFFFF",
+      "theme": "Feu · Roi Soleil"
+    },
+    {
+      "id": "T5",
+      "gtfsId": "5",
+      "code": "T5",
+      "name": "Tramway Ligne 5",
+      "type": "tram",
+      "terminus": "Clapiers ↔ Grès de Montpellier",
+      "color": "#287431",
+      "textColor": "#FFFFFF",
+      "theme": "Botanique · Feuilles de vie"
+    },
+    {
+      "id": "B6",
+      "gtfsId": "6",
+      "code": "6",
+      "name": "Bus 6",
+      "type": "bus",
+      "terminus": "Euromédecine ↔ Albert 1er",
+      "color": "#E94190",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "B7",
+      "gtfsId": "7",
+      "code": "7",
+      "name": "Bus 7",
+      "type": "bus",
+      "terminus": "Hôtel du Département ↔ Albert 1e",
+      "color": "#A877B2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "B8",
+      "gtfsId": "8",
+      "code": "8",
+      "name": "Bus 8",
+      "type": "bus",
+      "terminus": "Centrayrargues ↔ Gare Saint-Roch",
+      "color": "#FFDC00",
+      "textColor": "#000000"
+    },
+    {
+      "id": "B10",
+      "gtfsId": "10",
+      "code": "10",
+      "name": "Bus 10",
+      "type": "bus",
+      "terminus": "Cimetière St-Lazare ↔ Celleneuve",
+      "color": "#FBBA00",
+      "textColor": "#000000"
+    },
+    {
+      "id": "B11",
+      "gtfsId": "11",
+      "code": "11",
+      "name": "Bus 11",
+      "type": "bus",
+      "terminus": "La Martelle ↔ Tournezy",
+      "color": "#5FC3E1",
+      "textColor": "#000000"
+    },
+    {
+      "id": "B13",
+      "gtfsId": "13",
+      "code": "13",
+      "name": "Bus 13 · La Navette",
+      "type": "bus",
+      "terminus": "Occitanie ↔ Charles de Gaulle",
+      "color": "#941B80",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "B14",
+      "gtfsId": "14",
+      "code": "14",
+      "name": "Bus 14",
+      "type": "bus",
+      "terminus": "Léon Blum ↔ Place de l'Europe",
+      "color": "#F08178",
+      "textColor": "#000000"
+    },
+    {
+      "id": "B15",
+      "gtfsId": "15",
+      "code": "15",
+      "name": "Bus 15 · La Ronde",
+      "type": "bus",
+      "terminus": "Gare Sud de France ↔ Sabines",
+      "color": "#BF0D0D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "B16",
+      "gtfsId": "16",
+      "code": "16",
+      "name": "Bus 16",
+      "type": "bus",
+      "terminus": "Ch. de Gaulle ↔ Port Marianne",
+      "color": "#009EE2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "BTA",
+      "gtfsId": "A",
+      "code": "A",
+      "name": "BusTram A",
+      "type": "bus",
+      "terminus": "ND de Sablassou-Pl. de l'Europe",
+      "color": "#841932",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "gare-saint-roch",
+      "name": "Gare Saint-Roch",
+      "shortName": "Gare St-Roch",
+      "district": "Écusson / Centre",
+      "lat": 43.60576,
+      "lon": 3.88013,
+      "gtfsStops": [
+        "Gare Saint-Roch",
+        "Gare Saint-Roch - République",
+        "Gare Saint-Roch - Pont de Sète"
+      ],
+      "gtfsStopIds": [
+        "11",
+        "23",
+        "24",
+        "41135",
+        "41221",
+        "43127",
+        "43231"
+      ],
+      "lines": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "B8",
+        "B11"
+      ]
+    },
+    {
+      "id": "comedie",
+      "name": "Comédie",
+      "shortName": "Comédie",
+      "district": "Écusson / Centre",
+      "lat": 43.60837,
+      "lon": 3.87972,
+      "gtfsStops": [
+        "Comédie"
+      ],
+      "gtfsStopIds": [
+        "41133",
+        "41223"
+      ],
+      "lines": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "corum",
+      "name": "Corum",
+      "shortName": "Corum",
+      "district": "Écusson / Beaux-Arts",
+      "lat": 43.61422,
+      "lon": 3.88171,
+      "gtfsStops": [
+        "Corum"
+      ],
+      "gtfsStopIds": [
+        "41131",
+        "41225",
+        "42141",
+        "42229"
+      ],
+      "lines": [
+        "T1",
+        "T2",
+        "T4"
+      ]
+    },
+    {
+      "id": "albert-1er",
+      "name": "Albert 1er",
+      "shortName": "Albert 1er",
+      "district": "Jardin des Plantes / St-Charles",
+      "lat": 43.61547,
+      "lon": 3.87317,
+      "gtfsStops": [
+        "Albert 1er - Jardin des Plantes",
+        "Albert 1er - Saint-Charles"
+      ],
+      "gtfsStopIds": [
+        "41127",
+        "41229",
+        "44102",
+        "44202",
+        "6133",
+        "6237"
+      ],
+      "lines": [
+        "T1",
+        "T4",
+        "T5",
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "id": "occitanie",
+      "name": "Occitanie Hôpitaux - Facultés",
+      "shortName": "Occitanie",
+      "district": "Hôpitaux-Facultés",
+      "lat": 43.63478,
+      "lon": 3.84816,
+      "gtfsStops": [
+        "Occitanie Hôpitaux - Facultés"
+      ],
+      "gtfsStopIds": [
+        "23130",
+        "3138",
+        "3228",
+        "41115",
+        "41241"
+      ],
+      "lines": [
+        "T1",
+        "B6",
+        "B13"
+      ]
+    },
+    {
+      "id": "sabines",
+      "name": "Sabines",
+      "shortName": "Sabines",
+      "district": "Croix d'Argent / P+R",
+      "lat": 43.58369,
+      "lon": 3.86032,
+      "gtfsStops": [
+        "Sabines"
+      ],
+      "gtfsStopIds": [
+        "10152",
+        "42111",
+        "42259"
+      ],
+      "lines": [
+        "T2",
+        "B15"
+      ]
+    },
+    {
+      "id": "odysseum",
+      "name": "Odysseum",
+      "shortName": "Odysseum",
+      "district": "Odysseum / Millénaire",
+      "lat": 43.60505,
+      "lon": 3.9196,
+      "gtfsStops": [
+        "Odysseum"
+      ],
+      "gtfsStopIds": [
+        "41155",
+        "41201",
+        "9153",
+        "9253"
+      ],
+      "lines": [
+        "T1",
+        "B14"
+      ]
+    },
+    {
+      "id": "place-de-leurope",
+      "name": "Place de l'Europe",
+      "shortName": "Pl. Europe",
+      "district": "Antigone",
+      "lat": 43.60751,
+      "lon": 3.89406,
+      "gtfsStops": [
+        "Place de l'Europe"
+      ],
+      "gtfsStopIds": [
+        "16137",
+        "41143",
+        "41213",
+        "61101",
+        "61201",
+        "9149",
+        "9232",
+        "9249"
+      ],
+      "lines": [
+        "T1",
+        "T4",
+        "B14",
+        "B16",
+        "BTA"
+      ]
+    },
+    {
+      "id": "rondelet",
+      "name": "Rondelet",
+      "shortName": "Rondelet",
+      "district": "Gambetta / Nouveau St-Roch",
+      "lat": 43.60325,
+      "lon": 3.87549,
+      "gtfsStops": [
+        "Rondelet"
+      ],
+      "gtfsStopIds": [
+        "11135",
+        "36137",
+        "42125",
+        "42245"
+      ],
+      "lines": [
+        "T2",
+        "T4",
+        "B11"
+      ]
+    },
+    {
+      "id": "observatoire",
+      "name": "Observatoire",
+      "shortName": "Observatoire",
+      "district": "Écusson Sud",
+      "lat": 43.60636,
+      "lon": 3.87667,
+      "gtfsStops": [
+        "Observatoire"
+      ],
+      "gtfsStopIds": [
+        "43125",
+        "43233"
+      ],
+      "lines": [
+        "T3",
+        "T4"
+      ]
+    },
+    {
+      "id": "rives-du-lez",
+      "name": "Rives du Lez",
+      "shortName": "Rives du Lez",
+      "district": "Antigone / Consuls de Mer",
+      "lat": 43.60422,
+      "lon": 3.89484,
+      "gtfsStops": [
+        "Rives du Lez",
+        "Rives du Lez - Consuls de Mer"
+      ],
+      "gtfsStopIds": [
+        "41145",
+        "41211",
+        "42133",
+        "42237"
+      ],
+      "lines": [
+        "T1",
+        "T3",
+        "T4"
+      ]
+    },
+    {
+      "id": "mosson",
+      "name": "Mosson",
+      "shortName": "Mosson",
+      "district": "La Paillade / P+R",
+      "lat": 43.61627,
+      "lon": 3.81971,
+      "gtfsStops": [
+        "Mosson"
+      ],
+      "gtfsStopIds": [
+        "41101",
+        "43103",
+        "43255"
+      ],
+      "lines": [
+        "T1",
+        "T3"
+      ]
+    },
+    {
+      "id": "garcia-lorca",
+      "name": "Garcia Lorca",
+      "shortName": "Garcia Lorca",
+      "district": "Près d'Arènes",
+      "lat": 43.59142,
+      "lon": 3.88969,
+      "gtfsStops": [
+        "Garcia Lorca"
+      ],
+      "gtfsStopIds": [
+        "3107",
+        "3221",
+        "44105",
+        "44106",
+        "44201",
+        "44205",
+        "8135",
+        "8225"
+      ],
+      "lines": [
+        "T4",
+        "B8",
+        "B11"
+      ]
+    },
+    {
+      "id": "saint-eloi",
+      "name": "Saint-Éloi",
+      "shortName": "Saint-Éloi",
+      "district": "Hôpitaux-Facultés",
+      "lat": 43.62626,
+      "lon": 3.86564,
+      "gtfsStops": [
+        "Saint-Éloi",
+        "Saint-Eloi - Docteur Pezet"
+      ],
+      "gtfsStopIds": [
+        "10136",
+        "10223",
+        "41121",
+        "41235",
+        "45108",
+        "45213"
+      ],
+      "lines": [
+        "T1",
+        "T5",
+        "B15"
+      ]
+    },
+    {
+      "id": "gambetta",
+      "name": "Gambetta",
+      "shortName": "Gambetta",
+      "district": "Figuerolles / Écusson",
+      "lat": 43.60555,
+      "lon": 3.87393,
+      "gtfsStops": [
+        "Gambetta"
+      ],
+      "gtfsStopIds": [
+        "43123"
+      ],
+      "lines": [
+        "T3",
+        "T5"
+      ]
+    },
+    {
+      "id": "peyrou",
+      "name": "Peyrou - Arc de Triomphe",
+      "shortName": "Peyrou",
+      "district": "Écusson Ouest",
+      "lat": 43.61199,
+      "lon": 3.87124,
+      "gtfsStops": [
+        "Peyrou - Arc de Triomphe"
+      ],
+      "gtfsStopIds": [
+        "2220",
+        "44103",
+        "44203",
+        "6236"
+      ],
+      "lines": [
+        "T4",
+        "T5",
+        "B6"
+      ]
+    },
+    {
+      "id": "port-marianne",
+      "name": "Port Marianne",
+      "shortName": "Port Marianne",
+      "district": "Port Marianne",
+      "lat": 43.6029,
+      "lon": 3.90038,
+      "gtfsStops": [
+        "Port Marianne"
+      ],
+      "gtfsStopIds": [
+        "16401",
+        "41149",
+        "41207"
+      ],
+      "lines": [
+        "T1",
+        "T3",
+        "B16"
+      ]
+    },
+    {
+      "id": "moulares-hotel-de-ville",
+      "name": "Moularès (Hôtel de Ville)",
+      "shortName": "Hôtel de Ville",
+      "district": "Port Marianne",
+      "lat": 43.60061,
+      "lon": 3.89548,
+      "gtfsStops": [
+        "Moularès (Hôtel de Ville)"
+      ],
+      "gtfsStopIds": [
+        "41147",
+        "41209"
+      ],
+      "lines": [
+        "T1",
+        "T3"
+      ]
+    },
+    {
+      "id": "charles-de-gaulle",
+      "name": "Charles de Gaulle",
+      "shortName": "Ch. de Gaulle",
+      "district": "Castelnau-le-Lez",
+      "lat": 43.62808,
+      "lon": 3.89649,
+      "gtfsStops": [
+        "Charles de Gaulle"
+      ],
+      "gtfsStopIds": [
+        "10150",
+        "10246",
+        "16301",
+        "16501",
+        "42151",
+        "42219"
+      ],
+      "lines": [
+        "T2",
+        "B13",
+        "B15",
+        "B16"
+      ]
+    },
+    {
+      "id": "boutonnet",
+      "name": "Boutonnet - Cité des Arts",
+      "shortName": "Boutonnet",
+      "district": "Boutonnet",
+      "lat": 43.62153,
+      "lon": 3.86816,
+      "gtfsStops": [
+        "Boutonnet - Cité des Arts"
+      ],
+      "gtfsStopIds": [
+        "10166",
+        "10266",
+        "41123",
+        "41233"
+      ],
+      "lines": [
+        "T1",
+        "T5",
+        "B10"
+      ]
+    },
+    {
+      "id": "hotel-du-departement",
+      "name": "Hôtel du Département",
+      "shortName": "Hôtel Dépt.",
+      "district": "Alco / Les Cévennes",
+      "lat": 43.62182,
+      "lon": 3.83495,
+      "gtfsStops": [
+        "Hôtel du Département"
+      ],
+      "gtfsStopIds": [
+        "43109",
+        "43249",
+        "7132",
+        "7143"
+      ],
+      "lines": [
+        "T3",
+        "B7"
+      ]
+    },
+    {
+      "id": "leon-blum",
+      "name": "Léon Blum",
+      "shortName": "Léon Blum",
+      "district": "Antigone",
+      "lat": 43.60928,
+      "lon": 3.89,
+      "gtfsStops": [
+        "Léon Blum"
+      ],
+      "gtfsStopIds": [
+        "41141",
+        "41215",
+        "9234"
+      ],
+      "lines": [
+        "T1",
+        "B14"
+      ]
+    },
+    {
+      "id": "gare-sud-de-france",
+      "name": "Gare Sud de France",
+      "shortName": "Gare Sud Fr.",
+      "district": "Cambacérès / TGV",
+      "lat": 43.59619,
+      "lon": 3.9219,
+      "gtfsStops": [
+        "Gare Sud de France"
+      ],
+      "gtfsStopIds": [
+        "15121",
+        "15267",
+        "41169",
+        "41269"
+      ],
+      "lines": [
+        "T1",
+        "B15"
+      ]
+    },
+    {
+      "id": "place-du-8-mai-1945",
+      "name": "Place du 8 Mai 1945",
+      "shortName": "Pl. 8 Mai",
+      "district": "Clemenceau / Figuerolles",
+      "lat": 43.60129,
+      "lon": 3.86839,
+      "gtfsStops": [
+        "Place du 8 Mai 1945"
+      ],
+      "gtfsStopIds": [
+        "11138",
+        "11238",
+        "45110",
+        "45210"
+      ],
+      "lines": [
+        "T5",
+        "B11"
+      ]
+    },
+    {
+      "id": "saint-lazare",
+      "name": "Saint-Lazare",
+      "shortName": "Saint-Lazare",
+      "district": "Aiguelongue / Beaux-Arts",
+      "lat": 43.62712,
+      "lon": 3.88898,
+      "gtfsStops": [
+        "Saint-Lazare"
+      ],
+      "gtfsStopIds": [
+        "10151",
+        "10245",
+        "15122",
+        "15265",
+        "42149",
+        "42221"
+      ],
+      "lines": [
+        "T2",
+        "B13",
+        "B15"
+      ]
+    },
+    {
+      "id": "chateau-do",
+      "name": "Château d'Ô",
+      "shortName": "Château d'Ô",
+      "district": "Hôpitaux-Facultés / Alco",
+      "lat": 43.63128,
+      "lon": 3.84285,
+      "gtfsStops": [
+        "Château d'Ô"
+      ],
+      "gtfsStopIds": [
+        "3141",
+        "41113",
+        "41243",
+        "7104",
+        "7231"
+      ],
+      "lines": [
+        "T1",
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "id": "millenaire",
+      "name": "Millénaire",
+      "shortName": "Millénaire",
+      "district": "Millénaire / Odysseum",
+      "lat": 43.60343,
+      "lon": 3.9099,
+      "gtfsStops": [
+        "Millénaire"
+      ],
+      "gtfsStopIds": [
+        "10133",
+        "10233",
+        "41153",
+        "41203"
+      ],
+      "lines": [
+        "T1",
+        "B14",
+        "B15"
+      ]
+    },
+    {
+      "id": "notre-dame-de-sablassou",
+      "name": "Notre-Dame de Sablassou",
+      "shortName": "ND Sablassou",
+      "district": "Castelnau-le-Lez",
+      "lat": 43.63325,
+      "lon": 3.92218,
+      "gtfsStops": [
+        "Notre-Dame de Sablassou"
+      ],
+      "gtfsStopIds": [
+        "42159",
+        "42211",
+        "61108",
+        "61208"
+      ],
+      "lines": [
+        "T2",
+        "BTA"
+      ]
+    },
+    {
+      "id": "tonnelles",
+      "name": "Tonnelles",
+      "shortName": "Tonnelles",
+      "district": "Les Cévennes / Alco",
+      "lat": 43.61407,
+      "lon": 3.83791,
+      "gtfsStops": [
+        "Tonnelles"
+      ],
+      "gtfsStopIds": [
+        "10129",
+        "10231",
+        "1112",
+        "1226",
+        "43113",
+        "43245"
+      ],
+      "lines": [
+        "T3",
+        "B10",
+        "B15"
+      ]
+    },
+    {
+      "id": "place-carnot",
+      "name": "Place Carnot",
+      "shortName": "Pl. Carnot",
+      "district": "Méditerranée / Gare",
+      "lat": 43.60322,
+      "lon": 3.88368,
+      "gtfsStops": [
+        "Place Carnot"
+      ],
+      "gtfsStopIds": [
+        "42129",
+        "42241",
+        "8131"
+      ],
+      "lines": [
+        "T3",
+        "B8",
+        "B11"
+      ]
+    }
+  ]
+}
