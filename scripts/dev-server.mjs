@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT || 4173);
 
 const MIME_TYPES = {
@@ -25,8 +26,8 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/') pathname = '/index.html';
     if (pathname === '/thorbombino') pathname = '/thorbombino.html';
 
-    const resolvedPath = path.resolve(__dirname, `.${pathname}`);
-    if (!resolvedPath.startsWith(__dirname)) {
+    const resolvedPath = path.resolve(rootDir, `.${pathname}`);
+    if (!resolvedPath.startsWith(rootDir)) {
       res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Forbidden');
       return;

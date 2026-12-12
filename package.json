@@ -4,7 +4,7 @@
   "description": "Tamdle — Jeu quotidien inspiré de Subwaydle et Wordle sur le réseau de Montpellier",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node scripts/dev-server.mjs",
     "generate:schedule": "node scripts/generate-schedule.mjs",
     "test": "node --test tests/game.test.mjs"
   }
