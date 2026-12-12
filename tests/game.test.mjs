@@ -207,5 +207,5 @@ test('formatShareText génère le résumé en emojis attendu', () => {
       { evaluation: ['correct', 'correct', 'correct', 'correct', 'correct'] }
     ]
   });
-  assert.equal(share, 'Tramle Montpellier #1 - 2/6\n🟩🟨⬜🟩🟩\n🟩🟩🟩🟩🟩');
+  assert.equal(share, 'Tamdle #1 - 2/6\n🟩🟨⬜🟩🟩\n🟩🟩🟩🟩🟩');
 });

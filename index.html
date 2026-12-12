@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#005CA9" />
-  <meta name="description" content="Tramle Montpellier — Devinez chaque jour le trajet secret en 5 étapes sur le réseau de tramway et bus de Montpellier (Open Data Montpellier Méditerranée Métropole)." />
-  <title>Tramle Montpellier · Jeu quotidien du réseau TaM</title>
+  <meta name="description" content="Tamdle — Devinez chaque jour le trajet secret en 5 étapes sur le réseau de tramway et bus de Montpellier (Open Data Montpellier Méditerranée Métropole)." />
+  <title>Tamdle · Jeu quotidien du réseau de Montpellier</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23005CA9'/%3E%3Crect x='14' y='14' width='36' height='30' rx='8' fill='%23ffffff'/%3E%3Crect x='20' y='20' width='24' height='12' rx='3' fill='%23005CA9'/%3E%3Ccircle cx='23' cy='38' r='3' fill='%23EF7D00'/%3E%3Ccircle cx='41' cy='38' r='3' fill='%23C8D400'/%3E%3Cpath d='M22 48l-4 6M42 48l4 6' stroke='%23287431' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -36,7 +36,7 @@
         </div>
         <div class="brand-text">
           <div class="brand-title-row">
-            <h1>Tramle</h1>
+            <h1>Tamdle</h1>
             <span id="puzzle-badge" class="puzzle-badge">#1</span>
           </div>
           <span class="brand-subtitle">Montpellier · Open Data</span>
@@ -205,7 +205,7 @@
     <!-- Independent Project & Open Data Footer -->
     <footer class="app-footer">
       <p class="footer-disclaimer">
-        <strong>Tramle Montpellier</strong> est un projet indépendant, non affilié à la TaM (Transports de l'agglomération de Montpellier), utilisant les données Open Data de Montpellier Méditerranée Métropole :
+        <strong>Tamdle</strong> est un projet indépendant, non affilié à la TaM (Transports de l'agglomération de Montpellier), utilisant les données Open Data de Montpellier Méditerranée Métropole :
         <a href="https://data.montpellier3m.fr" target="_blank" rel="noopener noreferrer">data.montpellier3m.fr</a>.
       </p>
       <p class="footer-contact">
@@ -217,8 +217,6 @@
         <button type="button" id="btn-footer-faq" class="footer-link-btn">FAQ</button>
         <span aria-hidden="true">·</span>
         <button type="button" id="btn-footer-rgpd" class="footer-link-btn">Confidentialité &amp; RGPD</button>
-        <span aria-hidden="true">·</span>
-        <a href="./admin.html" class="footer-link-anchor">Back-Office</a>
       </nav>
     </footer>
   </div>
@@ -229,7 +227,7 @@
       <div class="rgpd-text">
         <strong>🍪 Confidentialité &amp; RGPD</strong>
         <p>
-          Tramle Montpellier n'utilise <strong>aucun cookie publicitaire ni traceur tiers</strong>. Seul le stockage local (<code>localStorage</code>) de votre navigateur est utilisé pour sauvegarder votre partie du jour, votre série (streak) et votre mode sombre.
+          Tamdle n'utilise <strong>aucun cookie publicitaire ni traceur tiers</strong>. Seul le stockage local (<code>localStorage</code>) de votre navigateur est utilisé pour sauvegarder votre partie du jour, votre série (streak) et votre mode sombre.
           <button type="button" id="btn-rgpd-details" class="inline-link">En savoir plus</button>
         </p>
       </div>
@@ -247,7 +245,7 @@
   <div id="modal-rules" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <div class="modal-sheet modal-sheet-tall">
       <div class="modal-header">
-        <h2 id="rules-title">Comment jouer à Tramle</h2>
+        <h2 id="rules-title">Comment jouer à Tamdle</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
       </div>
       <div class="modal-body rules-body">
@@ -326,8 +324,8 @@
       </div>
       <div class="modal-body faq-body">
         <details class="faq-item" open>
-          <summary>Qu'est-ce que Tramle Montpellier ?</summary>
-          <p>Tramle Montpellier est un jeu quotidien inspiré de Wordle et Subwaydle, dédié au réseau de tramways et bus de Montpellier. Chaque jour, un nouveau trajet secret de 5 étapes est programmé pour le Mode Tram et le Mode Montpelliérain.</p>
+          <summary>Qu'est-ce que Tamdle ?</summary>
+          <p>Tamdle est un jeu quotidien inspiré de Wordle et Subwaydle, dédié au réseau de tramways et bus de Montpellier. Chaque jour, un nouveau trajet secret de 5 étapes est programmé pour le Mode Tram et le Mode Montpelliérain.</p>
         </details>
 
         <details class="faq-item">
@@ -351,8 +349,8 @@
         </details>
 
         <details class="faq-item">
-          <summary>Tramle Montpellier est-il affilié à la TaM ?</summary>
-          <p>Non. Tramle Montpellier est un projet indépendant créé par des passionnés des transports montpelliérains, sans aucun lien commercial ou institutionnel avec la TaM.</p>
+          <summary>Tamdle est-il affilié à la TaM ?</summary>
+          <p>Non. Tamdle est un projet indépendant créé par des passionnés des transports montpelliérains, sans aucun lien commercial ou institutionnel avec la TaM.</p>
         </details>
 
         <details class="faq-item">
@@ -377,7 +375,7 @@
       </div>
       <div class="modal-body rules-body">
         <p class="rules-intro">
-          Conformément au Règlement Général sur la Protection des Données (RGPD), voici comment Tramle Montpellier traite vos préférences :
+          Conformément au Règlement Général sur la Protection des Données (RGPD), voici comment Tamdle traite vos préférences :
         </p>
         <ul class="rules-list">
           <li><strong>Aucune donnée personnelle collectée :</strong> pas d'inscription, pas de traceur publicitaire, pas de cookie tiers.</li>

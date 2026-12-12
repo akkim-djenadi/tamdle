@@ -10,7 +10,7 @@ const network = JSON.parse(await fs.readFile(path.join(rootDir, 'network.json'),
 
 const startDate = process.argv[2] || '2026-12-13';
 const days = Number(process.argv[3] || 183); // 6 mois complets
-const seed = process.argv[4] || 'tramle-mtp-6mois-2026';
+const seed = process.argv[4] || 'tamdle-mtp-6mois-2026';
 
 const schedule = generateSchedule(network, { startDate, days, seed });
 await fs.writeFile(

@@ -1,13 +1,19 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/thorbombino", "destination": "/thorbombino.html" }
   ],
   "headers": [
     {
       "source": "/(network|schedule)\\.json",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/thorbombino(\\.html)?",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]

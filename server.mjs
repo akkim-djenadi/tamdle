@@ -23,7 +23,7 @@ const server = http.createServer(async (req, res) => {
     const reqUrl = new URL(req.url || '/', `http://localhost:${PORT}`);
     let pathname = decodeURIComponent(reqUrl.pathname);
     if (pathname === '/') pathname = '/index.html';
-    if (pathname === '/admin') pathname = '/admin.html';
+    if (pathname === '/thorbombino') pathname = '/thorbombino.html';
 
     const resolvedPath = path.resolve(__dirname, `.${pathname}`);
     if (!resolvedPath.startsWith(__dirname)) {
@@ -51,5 +51,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Tramle Montpellier running at http://127.0.0.1:${PORT}`);
+  console.log(`Tamdle running at http://127.0.0.1:${PORT}`);
 });

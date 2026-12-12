@@ -1,6 +1,6 @@
 import { MAX_ATTEMPTS } from './game.js';
 
-const STORAGE_PREFIX = 'tramle-montpellier:v1';
+const STORAGE_PREFIX = 'tamdle-montpellier:v1';
 export const CONSENT_KEY = `${STORAGE_PREFIX}:rgpd-consent`;
 export const THEME_KEY = `${STORAGE_PREFIX}:theme`;
 

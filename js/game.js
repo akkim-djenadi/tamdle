@@ -130,7 +130,7 @@ export function getDailyRoute(network, mode, dateKey = getDateKey()) {
   if (routes.length === 0) {
     throw new Error(`Aucun trajet valide disponible pour le mode ${mode}`);
   }
-  const seed = fnv1aHash(`tramle-montpellier:v1:${dateKey}:${mode}`);
+  const seed = fnv1aHash(`tamdle-montpellier:v1:${dateKey}:${mode}`);
   const rng = mulberry32(seed);
   const index = Math.floor(rng() * routes.length);
   return routes[index];
@@ -361,5 +361,5 @@ export function formatShareText({ puzzleNumber, mode, attempts, won, maxAttempts
     attempt.evaluation.map((status) => emojiMap[status] || '⬜').join('')
   );
 
-  return [`Tramle Montpellier #${puzzleNumber}${modeSuffix} - ${score}${streakPart}`, ...rows].join('\n');
+  return [`Tamdle #${puzzleNumber}${modeSuffix} - ${score}${streakPart}`, ...rows].join('\n');
 }

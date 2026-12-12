@@ -11,7 +11,7 @@ import {
   regenerateSingleDay
 } from './scheduler.js';
 
-const THEME_KEY = 'tramle-montpellier:v1:theme';
+const THEME_KEY = 'tamdle-montpellier:v1:theme';
 
 const state = {
   network: null,
@@ -377,13 +377,13 @@ function bindEvents() {
   });
 
   dom.btnRandomSeed.addEventListener('click', () => {
-    dom.genSeed.value = `tramle-mtp-${Math.random().toString(36).slice(2, 8)}`;
+    dom.genSeed.value = `tamdle-mtp-${Math.random().toString(36).slice(2, 8)}`;
   });
 
   dom.btnGenerateAll.addEventListener('click', () => {
     const startDate = dom.genStart.value || '2026-12-13';
     const days = Number(dom.genDays.value || 183);
-    const seed = dom.genSeed.value.trim() || 'tramle-mtp-6mois-2026';
+    const seed = dom.genSeed.value.trim() || 'tamdle-mtp-6mois-2026';
     state.schedule = generateSchedule(state.network, { startDate, days, seed });
     renderAll();
     showToast(`Calendrier de ${days} jours régénéré (0 répétition) !`);
@@ -492,7 +492,7 @@ async function init() {
   if (schedRes.ok) {
     state.schedule = await schedRes.json();
     dom.genStart.value = state.schedule.meta?.startDate || '2026-12-13';
-    dom.genSeed.value = state.schedule.meta?.seed || 'tramle-mtp-6mois-2026';
+    dom.genSeed.value = state.schedule.meta?.seed || 'tamdle-mtp-6mois-2026';
   } else {
     state.schedule = generateSchedule(state.network);
   }

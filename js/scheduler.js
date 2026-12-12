@@ -142,7 +142,7 @@ export function pickAntiRepetitionRoute({
  */
 export function generateSchedule(
   network,
-  { startDate = '2026-12-13', days = 183, seed = 'tramle-mtp-6mois-2026' } = {}
+  { startDate = '2026-12-13', days = 183, seed = 'tamdle-mtp-6mois-2026' } = {}
 ) {
   const rng = mulberry32(fnv1aHash(String(seed)));
   const busIds = new Set(network.lines.filter((l) => l.type === 'bus').map((l) => l.id));
