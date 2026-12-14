@@ -37,13 +37,21 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Tamdle</h1>
-            <span id="puzzle-badge" class="puzzle-badge">#1</span>
+            <button type="button" id="puzzle-badge" class="puzzle-badge puzzle-badge-btn" title="Accéder aux énigmes précédentes">#1</button>
           </div>
           <span class="brand-subtitle">Montpellier · Open Data</span>
         </div>
       </div>
 
       <div class="header-actions">
+        <button type="button" id="btn-archives" class="icon-btn" aria-label="Énigmes précédentes" title="Énigmes précédentes (Archives)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </button>
         <button type="button" id="btn-theme" class="icon-btn" aria-label="Basculer le mode sombre" title="Mode sombre / clair">
           <span id="theme-icon" aria-hidden="true">🌙</span>
         </button>
@@ -96,11 +104,25 @@
 
     <!-- Quick Guide Strip -->
     <div class="guide-strip">
-      <span>Devinez le trajet du jour en <strong>6 essais</strong> (correspondances réelles)</span>
+      <span>Devinez le trajet en <strong>6 essais</strong> (correspondances réelles)</span>
       <div class="guide-strip-links">
+        <button type="button" id="btn-guide-archives" class="strip-link">Archives</button>
+        <span aria-hidden="true">·</span>
         <button type="button" id="btn-guide-rules" class="strip-link">Règles</button>
         <span aria-hidden="true">·</span>
         <button type="button" id="btn-guide-faq" class="strip-link">FAQ</button>
+      </div>
+    </div>
+
+    <!-- Archive Active Banner (shown only when playing a past puzzle) -->
+    <div id="archive-banner" class="archive-banner" hidden>
+      <div class="archive-banner-info">
+        <span class="archive-tag">Archive</span>
+        <span id="archive-banner-label">Énigme #1 · 13 déc. 2026</span>
+      </div>
+      <div class="archive-banner-actions">
+        <button type="button" id="btn-archive-pick" class="archive-mini-btn">Autres</button>
+        <button type="button" id="btn-archive-today" class="archive-mini-btn is-primary">Aujourd'hui</button>
       </div>
     </div>
 
@@ -144,6 +166,9 @@
             Essayer l'autre mode
           </button>
         </div>
+        <button type="button" id="btn-result-archives" class="btn-secondary btn-result-archives">
+          📅 Jouer les énigmes précédentes
+        </button>
         <pre id="share-preview" class="share-preview" hidden></pre>
       </section>
 
@@ -212,6 +237,8 @@
         Contact : <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>
       </p>
       <nav class="footer-links" aria-label="Liens utiles">
+        <button type="button" id="btn-footer-archives" class="footer-link-btn">Archives</button>
+        <span aria-hidden="true">·</span>
         <button type="button" id="btn-footer-rules" class="footer-link-btn">Règles</button>
         <span aria-hidden="true">·</span>
         <button type="button" id="btn-footer-faq" class="footer-link-btn">FAQ</button>
@@ -339,8 +366,8 @@
         </details>
 
         <details class="faq-item">
-          <summary>Quand arrive le nouveau trajet et est-ce qu'ils se répètent ?</summary>
-          <p>Un nouveau parcours est disponible chaque jour à minuit (heure locale). Six mois complets de trajets variés (183 jours par mode) sont programmés avec un algorithme anti-répétition qui équilibre toutes les lignes et évite de rejouer les mêmes pôles deux jours de suite.</p>
+          <summary>Quand arrive le nouveau trajet et puis-je rejouer les anciens ?</summary>
+          <p>Un nouveau parcours est disponible chaque jour à minuit (heure locale). Six mois complets de trajets variés (183 jours par mode) sont programmés sans répétition. Vous pouvez accéder à toutes les <strong>énigmes précédentes</strong> à tout moment via l'icône calendrier (📅) ou le badge <code>#N</code> en haut — elles n'affectent pas votre série quotidienne.</p>
         </details>
 
         <details class="faq-item">
@@ -391,6 +418,30 @@
           <button type="button" id="btn-rgpd-modal-essential" class="btn-secondary">Essentiel uniquement</button>
           <button type="button" id="btn-rgpd-clear-data" class="btn-danger-outline">Effacer toutes mes données locales</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Archives (Énigmes précédentes) -->
+  <div id="modal-archives" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="archives-title">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2 id="archives-title">Énigmes précédentes</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body archives-body">
+        <div class="archives-top-row">
+          <span id="archives-summary" class="archives-summary">0/1 résolues</span>
+          <div class="archives-filters" role="group" aria-label="Filtrer les archives">
+            <button type="button" class="filter-chip is-active" data-archive-filter="all">Toutes</button>
+            <button type="button" class="filter-chip" data-archive-filter="todo">À jouer</button>
+            <button type="button" class="filter-chip" data-archive-filter="done">Terminées</button>
+          </div>
+        </div>
+        <div id="archives-list" class="archives-list"></div>
+        <p class="archives-note">
+          Les énigmes d'archives sont sauvegardées séparément et ne modifient pas votre série quotidienne (streak).
+        </p>
       </div>
     </div>
   </div>

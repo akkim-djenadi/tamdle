@@ -4,13 +4,16 @@ import {
   SLOT_COUNT,
   computeEntityHints,
   evaluateGuess,
+  formatFrenchDate,
   formatShareText,
   getAllowedLines,
   getDateKey,
   getPuzzleNumber,
   getRouteForDate,
   indexNetwork,
+  isAccessibleDate,
   isWinningEvaluation,
+  listAvailableDates,
   validateGuess
 } from './game.js';
 import {
@@ -46,9 +49,11 @@ const state = {
   linesById: new Map(),
   hubsById: new Map(),
   sortedHubs: [],
+  todayKey: getDateKey(),
   dateKey: getDateKey(),
   puzzleNumber: 1,
   mode: 'tram',
+  archiveFilter: 'all',
   daily: null,
   stats: null,
   targetRoute: null,
@@ -66,10 +71,15 @@ const dom = {};
 function cacheDom() {
   dom.puzzleBadge = document.getElementById('puzzle-badge');
   dom.headerStreak = document.getElementById('header-streak');
+  dom.btnArchives = document.getElementById('btn-archives');
   dom.btnTheme = document.getElementById('btn-theme');
   dom.themeIcon = document.getElementById('theme-icon');
   dom.tabTram = document.getElementById('tab-tram');
   dom.tabMontpellierain = document.getElementById('tab-montpellierain');
+  dom.archiveBanner = document.getElementById('archive-banner');
+  dom.archiveBannerLabel = document.getElementById('archive-banner-label');
+  dom.btnArchivePick = document.getElementById('btn-archive-pick');
+  dom.btnArchiveToday = document.getElementById('btn-archive-today');
   dom.feedbackBanner = document.getElementById('feedback-banner');
   dom.gameBoard = document.getElementById('game-board');
   dom.resultCard = document.getElementById('result-card');
@@ -79,6 +89,7 @@ function cacheDom() {
   dom.resultRoute = document.getElementById('result-route');
   dom.btnShare = document.getElementById('btn-share');
   dom.btnSwitchOtherMode = document.getElementById('btn-switch-other-mode');
+  dom.btnResultArchives = document.getElementById('btn-result-archives');
   dom.sharePreview = document.getElementById('share-preview');
 
   dom.selectorDock = document.getElementById('selector-dock');
@@ -98,8 +109,10 @@ function cacheDom() {
   dom.toast = document.getElementById('toast');
 
   dom.btnRules = document.getElementById('btn-rules');
+  dom.btnGuideArchives = document.getElementById('btn-guide-archives');
   dom.btnGuideRules = document.getElementById('btn-guide-rules');
   dom.btnGuideFaq = document.getElementById('btn-guide-faq');
+  dom.btnFooterArchives = document.getElementById('btn-footer-archives');
   dom.btnFooterRules = document.getElementById('btn-footer-rules');
   dom.btnFooterFaq = document.getElementById('btn-footer-faq');
   dom.btnFooterRgpd = document.getElementById('btn-footer-rgpd');
@@ -107,6 +120,9 @@ function cacheDom() {
   dom.btnStats = document.getElementById('btn-stats');
   dom.btnNetwork = document.getElementById('btn-network');
 
+  dom.modalArchives = document.getElementById('modal-archives');
+  dom.archivesSummary = document.getElementById('archives-summary');
+  dom.archivesList = document.getElementById('archives-list');
   dom.modalRules = document.getElementById('modal-rules');
   dom.modalFaq = document.getElementById('modal-faq');
   dom.modalRgpd = document.getElementById('modal-rgpd');
@@ -197,10 +213,28 @@ function showToast(message) {
   }, 2600);
 }
 
-function loadMode(mode) {
+function isArchiveMode() {
+  return state.dateKey !== state.todayKey;
+}
+
+function syncUrlDateParam() {
+  if (typeof window === 'undefined' || !window.history?.replaceState) return;
+  const url = new URL(window.location.href);
+  if (isArchiveMode()) {
+    url.searchParams.set('date', state.dateKey);
+  } else {
+    url.searchParams.delete('date');
+  }
+  window.history.replaceState({}, '', url.toString());
+}
+
+function loadPuzzle(mode, dateKey = state.dateKey) {
+  const safeDate = isAccessibleDate(dateKey, state.todayKey) ? dateKey : state.todayKey;
   state.mode = mode;
-  state.targetRoute = getRouteForDate(state.network, mode, state.dateKey, state.schedule);
-  state.daily = loadDailyState(mode, state.dateKey);
+  state.dateKey = safeDate;
+  state.puzzleNumber = getPuzzleNumber(safeDate);
+  state.targetRoute = getRouteForDate(state.network, mode, safeDate, state.schedule);
+  state.daily = loadDailyState(mode, safeDate);
   state.stats = loadStats(mode);
   state.currentGuess = [null, null, null, null, null];
   state.activeSlot = 0;
@@ -210,13 +244,25 @@ function loadMode(mode) {
   dom.hubSearch.value = '';
   dom.sharePreview.hidden = true;
   clearFeedbackError();
+  syncUrlDateParam();
 
   renderAll();
 }
 
+function loadMode(mode) {
+  loadPuzzle(mode, state.dateKey);
+}
+
 function renderHeaderAndTabs() {
+  const archive = isArchiveMode();
   dom.puzzleBadge.textContent = `#${state.puzzleNumber}`;
+  dom.puzzleBadge.classList.toggle('is-archive', archive);
   dom.headerStreak.textContent = String(state.stats.currentStreak);
+
+  dom.archiveBanner.hidden = !archive;
+  if (archive) {
+    dom.archiveBannerLabel.textContent = `Énigme #${state.puzzleNumber} · ${formatFrenchDate(state.dateKey)}`;
+  }
 
   const isTram = state.mode === 'tram';
   dom.tabTram.classList.toggle('is-active', isTram);
@@ -456,7 +502,9 @@ function renderResultCard() {
     ? `${state.daily.attempts.length}/${MAX_ATTEMPTS} essai${state.daily.attempts.length > 1 ? 's' : ''}`
     : `X/${MAX_ATTEMPTS} essais`;
 
-  dom.resultSubtitle.textContent = `Trajet secret du jour (${MODES[state.mode].label}) :`;
+  dom.resultSubtitle.textContent = isArchiveMode()
+    ? `Trajet secret #${state.puzzleNumber} (${formatFrenchDate(state.dateKey)} · ${MODES[state.mode].label}) :`
+    : `Trajet secret du jour (${MODES[state.mode].label}) :`;
 
   dom.resultRoute.innerHTML = '';
   state.targetRoute.forEach((id, idx) => {
@@ -557,20 +605,25 @@ function handleSubmitGuess() {
   state.lastRevealedRow = state.daily.attempts.length - 1;
 
   const won = isWinningEvaluation(evaluation);
+  const archive = isArchiveMode();
   if (won) {
     state.daily.status = 'won';
-    state.stats = recordGameOutcome(state.mode, {
-      dateKey: state.dateKey,
-      won: true,
-      attemptsCount: state.daily.attempts.length
-    });
+    if (!archive) {
+      state.stats = recordGameOutcome(state.mode, {
+        dateKey: state.dateKey,
+        won: true,
+        attemptsCount: state.daily.attempts.length
+      });
+    }
   } else if (state.daily.attempts.length >= MAX_ATTEMPTS) {
     state.daily.status = 'lost';
-    state.stats = recordGameOutcome(state.mode, {
-      dateKey: state.dateKey,
-      won: false,
-      attemptsCount: state.daily.attempts.length
-    });
+    if (!archive) {
+      state.stats = recordGameOutcome(state.mode, {
+        dateKey: state.dateKey,
+        won: false,
+        attemptsCount: state.daily.attempts.length
+      });
+    }
   } else {
     state.currentGuess = [null, null, null, null, null];
     state.activeSlot = 0;
@@ -587,7 +640,8 @@ async function handleShare() {
     attempts: state.daily.attempts,
     won: state.daily.status === 'won',
     maxAttempts: MAX_ATTEMPTS,
-    streak: state.stats.currentStreak
+    streak: state.stats.currentStreak,
+    isArchive: isArchiveMode()
   });
 
   dom.sharePreview.textContent = text;
@@ -622,11 +676,124 @@ async function handleShare() {
 }
 
 function closeAllModals() {
+  dom.modalArchives.hidden = true;
   dom.modalRules.hidden = true;
   dom.modalFaq.hidden = true;
   dom.modalRgpd.hidden = true;
   dom.modalStats.hidden = true;
   dom.modalNetwork.hidden = true;
+}
+
+function formatModeStatusBadge(dailyState) {
+  if (dailyState.status === 'won') {
+    return { cls: 'is-won', text: `✓ ${dailyState.attempts.length}/${MAX_ATTEMPTS}` };
+  }
+  if (dailyState.status === 'lost') {
+    return { cls: 'is-lost', text: `✕ X/${MAX_ATTEMPTS}` };
+  }
+  if (dailyState.attempts.length > 0) {
+    return { cls: 'is-playing', text: `⏳ ${dailyState.attempts.length}/${MAX_ATTEMPTS}` };
+  }
+  return { cls: '', text: 'Jouer' };
+}
+
+function renderArchivesModal() {
+  const days = listAvailableDates(state.todayKey);
+  let solvedActiveMode = 0;
+
+  const enriched = days.map((entry) => {
+    const tramDaily = loadDailyState('tram', entry.dateKey);
+    const mtpDaily = loadDailyState('montpellierain', entry.dateKey);
+    const activeDaily = state.mode === 'tram' ? tramDaily : mtpDaily;
+    if (activeDaily.status === 'won') solvedActiveMode += 1;
+    return { ...entry, tramDaily, mtpDaily, activeDaily };
+  });
+
+  dom.archivesSummary.textContent = `${solvedActiveMode}/${days.length} résolue${solvedActiveMode > 1 ? 's' : ''} (${MODES[state.mode].shortLabel})`;
+
+  const filtered = enriched.filter((item) => {
+    if (state.archiveFilter === 'todo') {
+      return item.tramDaily.status === 'playing' || item.mtpDaily.status === 'playing';
+    }
+    if (state.archiveFilter === 'done') {
+      return item.tramDaily.status !== 'playing' || item.mtpDaily.status !== 'playing';
+    }
+    return true;
+  });
+
+  dom.archivesList.innerHTML = '';
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'hubs-empty';
+    empty.textContent = 'Aucune énigme dans cette catégorie.';
+    dom.archivesList.appendChild(empty);
+    return;
+  }
+
+  for (const item of filtered) {
+    const card = document.createElement('div');
+    card.className = 'archive-card';
+    if (item.dateKey === state.dateKey) {
+      card.classList.add('is-selected');
+    }
+
+    const head = document.createElement('div');
+    head.className = 'archive-card-head';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'archive-card-title';
+    titleWrap.textContent = `Énigme #${item.puzzleNumber}`;
+
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'archive-date-text';
+    dateSpan.textContent = formatFrenchDate(item.dateKey);
+    titleWrap.appendChild(dateSpan);
+
+    head.appendChild(titleWrap);
+
+    if (item.isToday) {
+      const todayPill = document.createElement('span');
+      todayPill.className = 'archive-today-pill';
+      todayPill.textContent = "Aujourd'hui";
+      head.appendChild(todayPill);
+    }
+
+    const modesRow = document.createElement('div');
+    modesRow.className = 'archive-mode-row';
+
+    for (const modeId of ['tram', 'montpellierain']) {
+      const daily = modeId === 'tram' ? item.tramDaily : item.mtpDaily;
+      const badge = formatModeStatusBadge(daily);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `archive-mode-btn${badge.cls ? ` ${badge.cls}` : ''}`;
+      btn.dataset.archiveDate = item.dateKey;
+      btn.dataset.archiveMode = modeId;
+
+      const labelEl = document.createElement('span');
+      labelEl.textContent = modeId === 'tram' ? 'Tram' : 'Montpelliérain';
+
+      const statusEl = document.createElement('span');
+      statusEl.className = 'archive-status-badge';
+      statusEl.textContent = badge.text;
+
+      btn.append(labelEl, statusEl);
+      btn.addEventListener('click', () => {
+        loadPuzzle(modeId, item.dateKey);
+        closeAllModals();
+      });
+      modesRow.appendChild(btn);
+    }
+
+    card.append(head, modesRow);
+    dom.archivesList.appendChild(card);
+  }
+}
+
+function openArchivesModal() {
+  renderArchivesModal();
+  openModal(dom.modalArchives);
 }
 
 function openModal(modalEl) {
@@ -764,6 +931,24 @@ function bindEvents() {
     openModal(dom.modalRgpd);
   };
 
+  dom.btnArchives.addEventListener('click', openArchivesModal);
+  dom.puzzleBadge.addEventListener('click', openArchivesModal);
+  dom.btnGuideArchives.addEventListener('click', openArchivesModal);
+  dom.btnFooterArchives.addEventListener('click', openArchivesModal);
+  dom.btnResultArchives.addEventListener('click', openArchivesModal);
+  dom.btnArchivePick.addEventListener('click', openArchivesModal);
+  dom.btnArchiveToday.addEventListener('click', () => loadPuzzle(state.mode, state.todayKey));
+
+  document.querySelectorAll('[data-archive-filter]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.archiveFilter = chip.dataset.archiveFilter;
+      document.querySelectorAll('[data-archive-filter]').forEach((c) =>
+        c.classList.toggle('is-active', c === chip)
+      );
+      renderArchivesModal();
+    });
+  });
+
   dom.btnRules.addEventListener('click', openRules);
   dom.btnGuideRules.addEventListener('click', openRules);
   dom.btnFooterRules.addEventListener('click', openRules);
@@ -816,7 +1001,7 @@ function bindEvents() {
     btn.addEventListener('click', closeAllModals);
   });
 
-  [dom.modalRules, dom.modalFaq, dom.modalRgpd, dom.modalStats, dom.modalNetwork].forEach((backdrop) => {
+  [dom.modalArchives, dom.modalRules, dom.modalFaq, dom.modalRgpd, dom.modalStats, dom.modalNetwork].forEach((backdrop) => {
     backdrop.addEventListener('click', (event) => {
       if (event.target === backdrop) closeAllModals();
     });
@@ -828,6 +1013,7 @@ function bindEvents() {
       return;
     }
     const modalOpen =
+      !dom.modalArchives.hidden ||
       !dom.modalRules.hidden ||
       !dom.modalFaq.hidden ||
       !dom.modalRgpd.hidden ||
@@ -874,9 +1060,15 @@ async function init() {
     state.linesById = linesById;
     state.hubsById = hubsById;
     state.sortedHubs = [...state.network.hubs].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-    state.puzzleNumber = getPuzzleNumber(state.dateKey);
 
-    loadMode('tram');
+    const params = new URLSearchParams(window.location.search);
+    const requestedDate = params.get('date');
+    const initialDate =
+      requestedDate && isAccessibleDate(requestedDate, state.todayKey)
+        ? requestedDate
+        : state.todayKey;
+
+    loadPuzzle('tram', initialDate);
   } catch (error) {
     dom.feedbackBanner.textContent = 'Impossible de charger les données du réseau TaM (network.json).';
     dom.feedbackBanner.hidden = false;

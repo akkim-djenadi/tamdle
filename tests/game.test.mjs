@@ -11,6 +11,8 @@ import {
   getDailyRoute,
   getPuzzleNumber,
   getRouteForDate,
+  isAccessibleDate,
+  listAvailableDates,
   validateGuess
 } from '../js/game.js';
 import { analyzeSchedule, regenerateSingleDay } from '../js/scheduler.js';
@@ -195,7 +197,7 @@ test('recordGameOutcome et RGPD respectent le consentement localStorage', () => 
   assert.equal(stats.currentStreak, 0);
 });
 
-test('formatShareText génère le résumé en emojis attendu', () => {
+test('formatShareText génère le résumé en emojis attendu (jour et archive)', () => {
   assert.equal(getPuzzleNumber('2026-12-13'), 1);
   const share = formatShareText({
     puzzleNumber: 1,
@@ -208,4 +210,34 @@ test('formatShareText génère le résumé en emojis attendu', () => {
     ]
   });
   assert.equal(share, 'Tamdle #1 - 2/6\n🟩🟨⬜🟩🟩\n🟩🟩🟩🟩🟩');
+
+  const archiveShare = formatShareText({
+    puzzleNumber: 1,
+    mode: 'montpellierain',
+    won: true,
+    streak: 5,
+    isArchive: true,
+    attempts: [{ evaluation: ['correct', 'correct', 'correct', 'correct', 'correct'] }]
+  });
+  assert.equal(archiveShare, 'Tamdle #1 (Montpelliérain) [Archive] - 1/6\n🟩🟩🟩🟩🟩');
+});
+
+test('listAvailableDates et isAccessibleDate gèrent les énigmes précédentes sans futur', () => {
+  const days = listAvailableDates('2026-12-16');
+  assert.equal(days.length, 4);
+  assert.deepEqual(
+    days.map((d) => ({ dateKey: d.dateKey, puzzleNumber: d.puzzleNumber, isToday: d.isToday })),
+    [
+      { dateKey: '2026-12-16', puzzleNumber: 4, isToday: true },
+      { dateKey: '2026-12-15', puzzleNumber: 3, isToday: false },
+      { dateKey: '2026-12-14', puzzleNumber: 2, isToday: false },
+      { dateKey: '2026-12-13', puzzleNumber: 1, isToday: false }
+    ]
+  );
+
+  assert.equal(isAccessibleDate('2026-12-13', '2026-12-16'), true);
+  assert.equal(isAccessibleDate('2026-12-16', '2026-12-16'), true);
+  assert.equal(isAccessibleDate('2026-12-17', '2026-12-16'), false); // future blocked
+  assert.equal(isAccessibleDate('2026-12-12', '2026-12-16'), false); // pre-launch blocked
+  assert.equal(isAccessibleDate('2026-02-30', '2026-12-16'), false); // invalid date blocked
 });

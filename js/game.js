@@ -33,6 +33,61 @@ export function getPuzzleNumber(dateKey = getDateKey()) {
   return Math.max(1, diffDays + 1);
 }
 
+export function isValidDateKey(dateKey) {
+  if (typeof dateKey !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return false;
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() + 1 === m &&
+    dt.getUTCDate() === d
+  );
+}
+
+export function isAccessibleDate(dateKey, todayKey = getDateKey(), launchDateKey = LAUNCH_DATE_KEY) {
+  if (!isValidDateKey(dateKey)) return false;
+  return dateKey >= launchDateKey && dateKey <= todayKey;
+}
+
+/**
+ * Returns all playable dates from todayKey down to launchDateKey (newest first).
+ * Never exposes future dates.
+ */
+export function listAvailableDates(todayKey = getDateKey(), launchDateKey = LAUNCH_DATE_KEY) {
+  const effectiveToday = todayKey < launchDateKey ? launchDateKey : todayKey;
+  const [y1, m1, d1] = launchDateKey.split('-').map(Number);
+  const [y2, m2, d2] = effectiveToday.split('-').map(Number);
+  const utcStart = Date.UTC(y1, m1 - 1, d1);
+  const utcEnd = Date.UTC(y2, m2 - 1, d2);
+  const totalDays = Math.floor((utcEnd - utcStart) / 86_400_000) + 1;
+
+  const list = [];
+  for (let offset = totalDays - 1; offset >= 0; offset -= 1) {
+    const dt = new Date(utcStart + offset * 86_400_000);
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(dt.getUTCDate()).padStart(2, '0');
+    const dateKey = `${y}-${m}-${d}`;
+    list.push({
+      dateKey,
+      puzzleNumber: offset + 1,
+      isToday: dateKey === effectiveToday
+    });
+  }
+  return list;
+}
+
+export function formatFrenchDate(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+
 export function getAllowedLines(network, mode) {
   if (mode === 'tram') {
     return network.lines.filter((line) => line.type === 'tram');
@@ -347,10 +402,19 @@ export function computeEntityHints(attempts) {
   return hints;
 }
 
-export function formatShareText({ puzzleNumber, mode, attempts, won, maxAttempts = MAX_ATTEMPTS, streak = 0 }) {
+export function formatShareText({
+  puzzleNumber,
+  mode,
+  attempts,
+  won,
+  maxAttempts = MAX_ATTEMPTS,
+  streak = 0,
+  isArchive = false
+}) {
   const score = won ? `${attempts.length}/${maxAttempts}` : `X/${maxAttempts}`;
   const modeSuffix = mode === 'tram' ? '' : ' (Montpelliérain)';
-  const streakPart = streak > 1 ? ` 🔥${streak}` : '';
+  const archiveSuffix = isArchive ? ' [Archive]' : '';
+  const streakPart = !isArchive && streak > 1 ? ` 🔥${streak}` : '';
   const emojiMap = {
     correct: '🟩',
     present: '🟨',
@@ -361,5 +425,5 @@ export function formatShareText({ puzzleNumber, mode, attempts, won, maxAttempts
     attempt.evaluation.map((status) => emojiMap[status] || '⬜').join('')
   );
 
-  return [`Tamdle #${puzzleNumber}${modeSuffix} - ${score}${streakPart}`, ...rows].join('\n');
+  return [`Tamdle #${puzzleNumber}${modeSuffix}${archiveSuffix} - ${score}${streakPart}`, ...rows].join('\n');
 }
