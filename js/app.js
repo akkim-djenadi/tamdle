@@ -17,8 +17,10 @@ import {
   validateGuess
 } from './game.js';
 import {
+  CONSENT_TTL_MS,
   clearGameplayData,
   getConsent,
+  getConsentRecord,
   hasSeenRules,
   loadDailyState,
   loadStats,
@@ -119,6 +121,7 @@ function cacheDom() {
   dom.btnFooterRules = document.getElementById('btn-footer-rules');
   dom.btnFooterFaq = document.getElementById('btn-footer-faq');
   dom.btnFooterRgpd = document.getElementById('btn-footer-rgpd');
+  dom.btnFooterLegal = document.getElementById('btn-footer-legal');
   dom.btnRulesToFaq = document.getElementById('btn-rules-to-faq');
   dom.btnStats = document.getElementById('btn-stats');
   dom.btnNetwork = document.getElementById('btn-network');
@@ -129,6 +132,7 @@ function cacheDom() {
   dom.modalRules = document.getElementById('modal-rules');
   dom.modalFaq = document.getElementById('modal-faq');
   dom.modalRgpd = document.getElementById('modal-rgpd');
+  dom.modalLegal = document.getElementById('modal-legal');
   dom.modalStats = document.getElementById('modal-stats');
   dom.modalNetwork = document.getElementById('modal-network');
 
@@ -166,12 +170,16 @@ function applyTheme(theme, persist = false) {
 }
 
 function updateRgpdUi() {
-  const consent = getConsent();
+  const record = getConsentRecord();
+  const consent = record?.choice ?? null;
   dom.rgpdBanner.hidden = consent !== null;
+  const expiryText = record
+    ? ` (valable jusqu'au ${new Date(record.updatedAt + CONSENT_TTL_MS).toLocaleDateString('fr-FR')})`
+    : '';
   if (consent === 'accepted') {
-    dom.rgpdCurrentStatus.textContent = 'Stockage local accepté (progression, série, thème et Google Ads si activé)';
+    dom.rgpdCurrentStatus.textContent = `Accepté${expiryText}`;
   } else if (consent === 'essential') {
-    dom.rgpdCurrentStatus.textContent = 'Mode essentiel uniquement (sans publicité ni historique sauvegardé)';
+    dom.rgpdCurrentStatus.textContent = `Essentiel uniquement${expiryText}`;
   } else {
     dom.rgpdCurrentStatus.textContent = 'En attente de votre choix';
   }
@@ -689,6 +697,7 @@ function closeAllModals() {
   dom.modalRules.hidden = true;
   dom.modalFaq.hidden = true;
   dom.modalRgpd.hidden = true;
+  dom.modalLegal.hidden = true;
   dom.modalStats.hidden = true;
   dom.modalNetwork.hidden = true;
 }
@@ -965,6 +974,7 @@ function bindEvents() {
   dom.btnFooterFaq.addEventListener('click', openFaq);
   dom.btnRulesToFaq.addEventListener('click', openFaq);
   dom.btnFooterRgpd.addEventListener('click', openRgpd);
+  dom.btnFooterLegal.addEventListener('click', () => openModal(dom.modalLegal));
   dom.btnRgpdDetails.addEventListener('click', openRgpd);
 
   const handleConsentChoice = (choice, message) => {
@@ -1010,7 +1020,7 @@ function bindEvents() {
     btn.addEventListener('click', closeAllModals);
   });
 
-  [dom.modalArchives, dom.modalRules, dom.modalFaq, dom.modalRgpd, dom.modalStats, dom.modalNetwork].forEach((backdrop) => {
+  [dom.modalArchives, dom.modalRules, dom.modalFaq, dom.modalRgpd, dom.modalLegal, dom.modalStats, dom.modalNetwork].forEach((backdrop) => {
     backdrop.addEventListener('click', (event) => {
       if (event.target === backdrop) closeAllModals();
     });
@@ -1026,6 +1036,7 @@ function bindEvents() {
       !dom.modalRules.hidden ||
       !dom.modalFaq.hidden ||
       !dom.modalRgpd.hidden ||
+      !dom.modalLegal.hidden ||
       !dom.modalStats.hidden ||
       !dom.modalNetwork.hidden;
     if (modalOpen) return;

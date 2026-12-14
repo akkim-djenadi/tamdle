@@ -4,6 +4,7 @@ const STORAGE_PREFIX = 'tamdle-montpellier:v1';
 export const CONSENT_KEY = `${STORAGE_PREFIX}:rgpd-consent`;
 export const THEME_KEY = `${STORAGE_PREFIX}:theme`;
 export const SEEN_RULES_KEY = `${STORAGE_PREFIX}:seen-rules`;
+export const CONSENT_TTL_MS = 180 * 86_400_000; // 6 mois (recommandation CNIL)
 
 function getStorage(customStorage) {
   if (customStorage) return customStorage;
@@ -13,22 +14,39 @@ function getStorage(customStorage) {
   return null;
 }
 
-export function getConsent(customStorage) {
+export function getConsentRecord(customStorage, now = Date.now()) {
   const store = getStorage(customStorage);
   if (!store) return null;
   try {
-    const val = store.getItem(CONSENT_KEY);
-    return val === 'accepted' || val === 'essential' ? val : null;
+    const raw = store.getItem(CONSENT_KEY);
+    if (!raw) return null;
+    if (raw === 'accepted' || raw === 'essential') {
+      return { choice: raw, updatedAt: now };
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed || (parsed.choice !== 'accepted' && parsed.choice !== 'essential')) {
+      return null;
+    }
+    const updatedAt = Number(parsed.updatedAt || 0);
+    if (!updatedAt || now - updatedAt > CONSENT_TTL_MS) {
+      store.removeItem(CONSENT_KEY);
+      return null;
+    }
+    return { choice: parsed.choice, updatedAt };
   } catch {
     return null;
   }
 }
 
-export function setConsent(choice, customStorage) {
+export function getConsent(customStorage, now = Date.now()) {
+  return getConsentRecord(customStorage, now)?.choice ?? null;
+}
+
+export function setConsent(choice, customStorage, now = Date.now()) {
   const store = getStorage(customStorage);
   if (!store) return;
   try {
-    store.setItem(CONSENT_KEY, choice);
+    store.setItem(CONSENT_KEY, JSON.stringify({ choice, updatedAt: now }));
     if (choice === 'essential') {
       clearGameplayData(store);
     }
@@ -37,14 +55,9 @@ export function setConsent(choice, customStorage) {
   }
 }
 
-export function isPersistenceAllowed(customStorage) {
-  // Custom storages in unit tests default to allowed unless explicitly set to 'essential'
-  if (customStorage) {
-    return getConsent(customStorage) !== 'essential';
-  }
-  const consent = getConsent();
-  // Allow persistence once accepted (or before explicit refusal; explicit 'essential' disables non-essential storage)
-  return consent !== 'essential';
+export function isPersistenceAllowed(customStorage, now = Date.now()) {
+  // Strict opt-in: only persist optional stats/daily history/theme once user explicitly accepts
+  return getConsent(customStorage, now) === 'accepted';
 }
 
 export function hasSeenRules(customStorage) {

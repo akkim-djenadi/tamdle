@@ -446,6 +446,8 @@
         <button type="button" id="btn-footer-faq" class="footer-link-btn">FAQ</button>
         <span aria-hidden="true">·</span>
         <button type="button" id="btn-footer-rgpd" class="footer-link-btn">Confidentialité &amp; RGPD</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="btn-footer-legal" class="footer-link-btn">Mentions légales</button>
       </nav>
     </footer>
   </div>
@@ -595,31 +597,50 @@
     </div>
   </div>
 
-  <!-- Modal: RGPD Privacy & Preferences -->
+  <!-- Modal: RGPD Privacy & Preferences (Art. 13 RGPD / CNIL) -->
   <div id="modal-rgpd" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rgpd-title">
-    <div class="modal-sheet">
+    <div class="modal-sheet modal-sheet-tall">
       <div class="modal-header">
         <h2 id="rgpd-title">Confidentialité &amp; RGPD</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
       </div>
       <div class="modal-body rules-body">
         <p class="rules-intro">
-          Conformément au Règlement Général sur la Protection des Données (RGPD), voici comment Tamdle traite vos préférences :
+          Responsable de traitement : <strong>Akkim Djenadi — EI Destination Montpellier</strong> (<a href="https://destinationmontpellier.fr" target="_blank" rel="noopener noreferrer">destinationmontpellier.fr</a>).
         </p>
         <ul class="rules-list">
-          <li><strong>Stockage local uniquement :</strong> si vous acceptez, votre progression quotidienne, vos statistiques, votre série (streak) et le thème sombre sont enregistrés localement dans votre navigateur (<code>localStorage</code>).</li>
-          <li><strong>Publicité Google Ads :</strong> les annonces Google AdSense (lorsqu'elles sont activées) ne sont chargées qu'après votre consentement explicite.</li>
-          <li><strong>Mode essentiel :</strong> si vous refusez, aucune publicité n'est chargée et le jeu fonctionne en mémoire sans sauvegarder votre historique après fermeture de l'onglet.</li>
-          <li><strong>Contact &amp; droits :</strong> pour toute question, contactez <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>.</li>
+          <li><strong>Finalités &amp; bases légales :</strong> le stockage strictement nécessaire (mémorisation de votre choix RGPD et de l'affichage initial des règles) repose sur l'exemption technique (art. 82 loi Informatique et Libertés). La sauvegarde locale de votre progression, série (streak), thème sombre et l'affichage éventuel d'annonces Google Ads reposent sur votre <strong>consentement</strong> (art. 6.1.a RGPD).</li>
+          <li><strong>Durées de conservation :</strong> votre choix RGPD est conservé <strong>6 mois (180 jours)</strong> maximum conformément aux recommandations de la CNIL, puis redemandé. Vos statistiques de jeu restent uniquement dans votre navigateur (<code>localStorage</code>) jusqu'à suppression par vos soins.</li>
+          <li><strong>Destinataires &amp; transferts hors UE :</strong> hébergement technique assuré par <strong>Vercel Inc.</strong> (États-Unis) et, uniquement si Google AdSense est activé et accepté, diffusion d'annonces par <strong>Google Ireland Limited / Google LLC</strong> (encadrée par le Cadre de protection des données UE–États-Unis).</li>
+          <li><strong>Vos droits &amp; recours :</strong> vous pouvez retirer votre consentement, demander l'accès ou l'effacement de vos données à tout moment via <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>, et introduire une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">CNIL (cnil.fr)</a>.</li>
         </ul>
         <p class="rgpd-status-line">
           Statut actuel : <strong id="rgpd-current-status">En attente de choix</strong>
         </p>
         <div class="rgpd-modal-actions">
-          <button type="button" id="btn-rgpd-modal-accept" class="btn-primary">Accepter le stockage local</button>
+          <button type="button" id="btn-rgpd-modal-accept" class="btn-primary">Accepter (stockage local &amp; pub si activée)</button>
           <button type="button" id="btn-rgpd-modal-essential" class="btn-secondary">Essentiel uniquement</button>
           <button type="button" id="btn-rgpd-clear-data" class="btn-danger-outline">Effacer toutes mes données locales</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Mentions légales (Loi LCEN) -->
+  <div id="modal-legal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2 id="legal-title">Mentions légales</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body rules-body">
+        <ul class="rules-list">
+          <li><strong>Éditeur &amp; Directeur de publication :</strong> <strong>Akkim Djenadi — EI Destination Montpellier</strong> (Entreprise Individuelle), site web <a href="https://destinationmontpellier.fr" target="_blank" rel="noopener noreferrer">destinationmontpellier.fr</a>.</li>
+          <li><strong>Contact :</strong> <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>.</li>
+          <li><strong>Hébergement :</strong> <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (<a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>).</li>
+          <li><strong>Données Open Data &amp; indépendance :</strong> Tamdle est un projet indépendant, non affilié à la TaM (Transports de l'agglomération de Montpellier). Les données des lignes, arrêts et correspondances proviennent de l'Open Data de Montpellier Méditerranée Métropole (<a href="https://data.montpellier3m.fr" target="_blank" rel="noopener noreferrer">data.montpellier3m.fr</a>, Licence Ouverte / Etalab).</li>
+          <li><strong>Propriété intellectuelle :</strong> l'interface, le code source et les contenus éditoriaux de Tamdle sont la propriété d'Akkim Djenadi — EI Destination Montpellier. Les noms commerciaux et marques cités restent la propriété de leurs titulaires respectifs.</li>
+        </ul>
       </div>
     </div>
   </div>

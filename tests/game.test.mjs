@@ -16,7 +16,16 @@ import {
   validateGuess
 } from '../js/game.js';
 import { analyzeSchedule, regenerateSingleDay } from '../js/scheduler.js';
-import { hasSeenRules, loadStats, markRulesSeen, recordGameOutcome, setConsent } from '../js/storage.js';
+import {
+  CONSENT_TTL_MS,
+  getConsent,
+  hasSeenRules,
+  isPersistenceAllowed,
+  loadStats,
+  markRulesSeen,
+  recordGameOutcome,
+  setConsent
+} from '../js/storage.js';
 import { isAdsConfigured } from '../js/ads.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -179,9 +188,20 @@ test('evaluateGuess gère correctement vert, jaune, gris et doublons', () => {
   );
 });
 
-test('recordGameOutcome et RGPD respectent le consentement localStorage', () => {
+test('recordGameOutcome et RGPD respectent le consentement opt-in et expiration 6 mois CNIL', () => {
   const store = createMemoryStorage();
-  setConsent('accepted', store);
+  const t0 = Date.UTC(2026, 11, 14, 12, 0, 0);
+
+  // Strict opt-in: nothing persisted before explicit acceptance
+  assert.equal(isPersistenceAllowed(store, t0), false);
+  recordGameOutcome('tram', { dateKey: '2026-12-13', won: true, attemptsCount: 3 }, store);
+  assert.equal(loadStats('tram', store).played, 0);
+
+  // After explicit acceptance
+  setConsent('accepted', store, t0);
+  assert.equal(isPersistenceAllowed(store, t0), true);
+  assert.equal(getConsent(store, t0 + CONSENT_TTL_MS - 1000), 'accepted');
+
   recordGameOutcome('tram', { dateKey: '2026-12-13', won: true, attemptsCount: 3 }, store);
   let stats = loadStats('tram', store);
   assert.equal(stats.currentStreak, 1);
@@ -191,8 +211,13 @@ test('recordGameOutcome et RGPD respectent le consentement localStorage', () => 
   stats = loadStats('tram', store);
   assert.equal(stats.currentStreak, 2);
 
+  // After 6 months (180 days), consent expires per CNIL recommendation
+  assert.equal(getConsent(store, t0 + CONSENT_TTL_MS + 1000), null);
+
   // Switching to essential clears persisted stats
-  setConsent('essential', store);
+  setConsent('accepted', store, t0);
+  recordGameOutcome('tram', { dateKey: '2026-12-15', won: true, attemptsCount: 2 }, store);
+  setConsent('essential', store, t0);
   stats = loadStats('tram', store);
   assert.equal(stats.played, 0);
   assert.equal(stats.currentStreak, 0);
@@ -274,4 +299,10 @@ test('fichiers SEO et GEO (JSON-LD, robots.txt, sitemap.xml, llms.txt) sont vali
   assert.match(robots, /Sitemap: https:\/\/tamdle\.fr\/sitemap\.xml/);
   assert.match(sitemap, /https:\/\/tamdle\.fr\//);
   assert.match(llms, /Destination Montpellier/);
+
+  // Conformité LCEN & RGPD Art. 13
+  assert.match(html, /Akkim Djenadi — EI Destination Montpellier/);
+  assert.match(html, /Vercel Inc\./);
+  assert.match(html, /https:\/\/www\.cnil\.fr/);
+  assert.match(html, /6 mois \(180 jours\)/);
 });
