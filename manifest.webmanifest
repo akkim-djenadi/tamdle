@@ -1,0 +1,10 @@
+{
+  "name": "Tamdle · Jeu quotidien du tramway de Montpellier",
+  "short_name": "Tamdle",
+  "description": "Devinez chaque jour le trajet secret en 5 étapes sur le réseau de tramway et bus de Montpellier.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf2f7",
+  "theme_color": "#005CA9",
+  "lang": "fr-FR"
+}

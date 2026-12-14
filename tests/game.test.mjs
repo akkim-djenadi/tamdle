@@ -255,3 +255,23 @@ test('listAvailableDates et isAccessibleDate gèrent les énigmes précédentes 
   assert.equal(isAccessibleDate('2026-12-12', '2026-12-16'), false); // pre-launch blocked
   assert.equal(isAccessibleDate('2026-02-30', '2026-12-16'), false); // invalid date blocked
 });
+
+test('fichiers SEO et GEO (JSON-LD, robots.txt, sitemap.xml, llms.txt) sont valides', async () => {
+  const rootDir = path.resolve(__dirname, '..');
+  const html = await fs.readFile(path.join(rootDir, 'index.html'), 'utf-8');
+  const robots = await fs.readFile(path.join(rootDir, 'robots.txt'), 'utf-8');
+  const sitemap = await fs.readFile(path.join(rootDir, 'sitemap.xml'), 'utf-8');
+  const llms = await fs.readFile(path.join(rootDir, 'llms.txt'), 'utf-8');
+
+  assert.match(html, /<link rel="canonical" href="https:\/\/tamdle\.fr\/" \/>/);
+  assert.match(html, /property="og:image" content="https:\/\/tamdle\.fr\/og-image\.png"/);
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'JSON-LD manquant dans index.html');
+  const jsonLd = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(jsonLd['@graph']) && jsonLd['@graph'].length >= 4);
+
+  assert.match(robots, /Disallow: \/thorbombino/);
+  assert.match(robots, /Sitemap: https:\/\/tamdle\.fr\/sitemap\.xml/);
+  assert.match(sitemap, /https:\/\/tamdle\.fr\//);
+  assert.match(llms, /Destination Montpellier/);
+});

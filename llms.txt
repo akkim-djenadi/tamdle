@@ -1,0 +1,27 @@
+# Tamdle — Jeu quotidien du réseau de tramway et bus de Montpellier
+
+> Tamdle (https://tamdle.fr) est un jeu web quotidien gratuit, mobile-first, inspiré de Subwaydle et Wordle, dédié au réseau de transports en commun de Montpellier (tramways T1 à T5, grandes lignes de bus et BusTram A). Développé par Destination Montpellier (https://destinationmontpellier.fr), Tamdle est un projet indépendant non affilié à la TaM, utilisant les données GTFS Open Data de Montpellier Méditerranée Métropole (https://data.montpellier3m.fr).
+
+## Comment fonctionne Tamdle ?
+Chaque jour à minuit, un trajet secret de 5 étapes est proposé :
+`[Ligne 1] -> [Pôle d'échange 1] -> [Ligne 2] -> [Pôle d'échange 2] -> [Ligne 3]`
+
+Le joueur dispose de 6 essais. Avant de consommer un essai, Tamdle vérifie que chaque correspondance est réelle selon les données officielles GTFS : le Pôle 1 doit relier Ligne 1 et Ligne 2, et le Pôle 2 doit relier Ligne 2 et Ligne 3.
+- Vert : bonne ligne ou bon pôle à la bonne place.
+- Jaune : présent dans le trajet du jour, mais à une autre place.
+- Gris : absent du trajet du jour.
+
+## Modes de jeu
+- **Mode Tram** : uniquement les 5 lignes de tramway de Montpellier (T1, T2, T3, T4, T5).
+- **Mode Montpelliérain** : les 5 lignes de tramway + 10 lignes majeures de bus et BusTram (Bus 6, 7, 8, 10, 11, 13 La Navette, 14, 15 La Ronde, 16 et BusTram A).
+- **Énigmes précédentes (Archives)** : accès gratuit à toutes les énigmes des jours passés depuis le lancement (13 décembre 2026), sauvegardées indépendamment de la série quotidienne (streak).
+
+## Réseau couvert (30 pôles d'échange)
+Gare Saint-Roch, Comédie, Corum, Albert 1er, Occitanie Hôpitaux - Facultés, Sabines, Odysseum, Place de l'Europe, Rondelet, Observatoire, Rives du Lez, Mosson, Garcia Lorca, Saint-Éloi, Gambetta, Peyrou - Arc de Triomphe, Port Marianne, Moularès (Hôtel de Ville), Charles de Gaulle, Boutonnet - Cité des Arts, Hôtel du Département, Léon Blum, Gare Sud de France, Place du 8 Mai 1945, Saint-Lazare, Château d'Ô, Millénaire, Notre-Dame de Sablassou, Tonnelles, Place Carnot.
+
+## Liens et contact
+- Jeu en ligne : https://tamdle.fr
+- Éditeur : Destination Montpellier — https://destinationmontpellier.fr
+- Source Open Data : https://data.montpellier3m.fr
+- Données réseau (JSON) : https://tamdle.fr/network.json
+- Contact : destination.montpellier@gmail.com

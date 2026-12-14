@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /thorbombino
+Disallow: /thorbombino.html
+Disallow: /schedule.json
+
+Sitemap: https://tamdle.fr/sitemap.xml

@@ -4,8 +4,170 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#005CA9" />
-  <meta name="description" content="Tamdle — Devinez chaque jour le trajet secret en 5 étapes sur le réseau de tramway et bus de Montpellier (Open Data Montpellier Méditerranée Métropole)." />
-  <title>Tamdle · Jeu quotidien du réseau de Montpellier</title>
+  <title>Tamdle — Jeu quotidien du tramway et bus de Montpellier (Subwaydle TaM)</title>
+  <meta name="description" content="Jouez gratuitement à Tamdle, le jeu quotidien inspiré de Wordle et Subwaydle sur le réseau de tramways (T1 à T5) et bus de Montpellier. Devinez le trajet du jour en 6 essais !" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Destination Montpellier" />
+  <link rel="canonical" href="https://tamdle.fr/" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Open Graph / Réseaux sociaux -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Tamdle" />
+  <meta property="og:title" content="Tamdle — Le jeu quotidien du tramway et bus de Montpellier" />
+  <meta property="og:description" content="Devinez chaque jour le trajet secret en 5 étapes sur les lignes T1 à T5 et les grands bus de Montpellier. Mode Tram, Mode Montpelliérain et Archives inclus." />
+  <meta property="og:url" content="https://tamdle.fr/" />
+  <meta property="og:image" content="https://tamdle.fr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tamdle — Jeu quotidien du tramway et des bus de Montpellier" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tamdle — Jeu quotidien du tramway de Montpellier" />
+  <meta name="twitter:description" content="Un trajet secret de 5 étapes à deviner chaque jour sur le réseau tramway (T1–T5) et bus de Montpellier." />
+  <meta name="twitter:image" content="https://tamdle.fr/og-image.png" />
+
+  <!-- Données structurées JSON-LD (SEO + GEO / moteurs IA) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://tamdle.fr/#website",
+        "url": "https://tamdle.fr/",
+        "name": "Tamdle",
+        "alternateName": ["Tamdle Montpellier", "Subwaydle Montpellier"],
+        "description": "Jeu quotidien gratuit inspiré de Subwaydle et Wordle sur le réseau de tramways et bus de Montpellier.",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://tamdle.fr/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tamdle.fr/#organization",
+        "name": "Destination Montpellier",
+        "url": "https://destinationmontpellier.fr",
+        "email": "destination.montpellier@gmail.com"
+      },
+      {
+        "@type": ["WebApplication", "VideoGame"],
+        "@id": "https://tamdle.fr/#game",
+        "name": "Tamdle",
+        "url": "https://tamdle.fr/",
+        "image": "https://tamdle.fr/og-image.png",
+        "inLanguage": "fr-FR",
+        "applicationCategory": "GameApplication",
+        "genre": ["Puzzle", "Daily Word Game", "Transit Trivia"],
+        "operatingSystem": "Web, iOS, Android",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "author": { "@id": "https://tamdle.fr/#organization" },
+        "publisher": { "@id": "https://tamdle.fr/#organization" },
+        "spatialCoverage": {
+          "@type": "City",
+          "name": "Montpellier",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Montpellier",
+            "addressRegion": "Occitanie",
+            "addressCountry": "FR"
+          }
+        },
+        "description": "Devinez chaque jour un trajet réel de 5 étapes (Ligne 1, Pôle 1, Ligne 2, Pôle 2, Ligne 3) sur les 5 lignes de tramway T1 à T5 et 10 lignes majeures de bus et BusTram A de Montpellier."
+      },
+      {
+        "@type": "HowTo",
+        "name": "Comment jouer à Tamdle (jeu du tramway de Montpellier)",
+        "description": "Guide en 4 étapes pour deviner le trajet quotidien sur le réseau de Montpellier en 6 essais.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Choisir un mode",
+            "text": "Sélectionnez Mode Tram (lignes T1 à T5 uniquement) ou Mode Montpelliérain (Tramways T1 à T5 + 10 lignes de bus et BusTram A)."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Composer un trajet de 5 étapes",
+            "text": "Choisissez Ligne 1, Pôle d'échange 1, Ligne 2, Pôle d'échange 2 puis Ligne 3 à l'aide des pastilles de couleur officielles."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Valider des correspondances réelles",
+            "text": "Le Pôle 1 doit relier Ligne 1 et Ligne 2, et le Pôle 2 doit relier Ligne 2 et Ligne 3. Un trajet impossible affiche une erreur sans consommer d'essai."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Interpréter les indices couleurs",
+            "text": "Vert signifie bonne ligne ou bon pôle à la bonne place ; Jaune signifie présent ailleurs dans le trajet ; Gris signifie absent."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qu'est-ce que Tamdle ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tamdle est un jeu quotidien gratuit inspiré de Wordle et Subwaydle, dédié au réseau de tramways et bus de Montpellier. Chaque jour, un nouveau trajet secret de 5 étapes est programmé pour le Mode Tram et le Mode Montpelliérain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle est la différence entre Mode Tram et Mode Montpelliérain ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le Mode Tram se joue uniquement avec les 5 lignes de tramway de Montpellier (T1, T2, T3, T4, T5). Le Mode Montpelliérain ajoute les 10 grandes lignes de bus et le BusTram A (6, 7, 8, 10, 11, 13 La Navette, 14, 15 La Ronde, 16, BusTram A)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pourquoi mon trajet est-il refusé avant d'être validé ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chaque proposition doit correspondre à un trajet réel : le Pôle 1 doit relier Ligne 1 et Ligne 2, et le Pôle 2 doit relier Ligne 2 et Ligne 3, avec des lignes consécutives et des pôles différents. Un trajet impossible ne consomme pas d'essai."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Peut-on jouer aux énigmes précédentes de Tamdle ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, toutes les énigmes passées depuis le lancement sont accessibles gratuitement via la section Archives (icône calendrier en haut de l'écran), sans modifier la série quotidienne (streak)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "D'où viennent les données des arrêts et lignes de Montpellier ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les 30 pôles d'échange, correspondances et couleurs de lignes proviennent du jeu de données GTFS publié en Open Data par Montpellier Méditerranée Métropole sur data.montpellier3m.fr."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tamdle est-il affilié à la TaM ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. Tamdle est un projet indépendant développé par Destination Montpellier (destinationmontpellier.fr), sans aucun lien avec la TaM."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23005CA9'/%3E%3Crect x='14' y='14' width='36' height='30' rx='8' fill='%23ffffff'/%3E%3Crect x='20' y='20' width='24' height='12' rx='3' fill='%23005CA9'/%3E%3Ccircle cx='23' cy='38' r='3' fill='%23EF7D00'/%3E%3Ccircle cx='41' cy='38' r='3' fill='%23C8D400'/%3E%3Cpath d='M22 48l-4 6M42 48l4 6' stroke='%23287431' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -232,6 +394,40 @@
       <span class="ad-label">Publicité</span>
       <div id="ad-slot-host" class="ad-slot-host"></div>
     </aside>
+
+    <!-- Crawl-friendly Editorial SEO & GEO Block -->
+    <section class="seo-about" aria-labelledby="seo-about-title">
+      <h2 id="seo-about-title">À propos de Tamdle Montpellier</h2>
+      <p>
+        <strong>Tamdle</strong> est un jeu quotidien gratuit inspiré de <em>Wordle</em> et <em>Subwaydle</em>, consacré au réseau de transports en commun de <strong>Montpellier</strong>. Chaque jour à minuit, trouvez en 6 essais un trajet réel reliant 3 lignes et 2 pôles d'échange parmi les <strong>30 principaux pôles</strong> issus de l'Open Data de Montpellier Méditerranée Métropole.
+      </p>
+
+      <table class="seo-modes-table" aria-label="Comparaison des deux modes de Tamdle">
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Lignes incluses</th>
+            <th>Format</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mode Tram</strong></td>
+            <td>Tramways T1, T2, T3, T4, T5</td>
+            <td>5 étapes · 6 essais</td>
+          </tr>
+          <tr>
+            <td><strong>Montpelliérain</strong></td>
+            <td>T1–T5 + Bus 6, 7, 8, 10, 11, 13, 14, 15 (La Ronde), 16 &amp; BusTram A</td>
+            <td>5 étapes · 6 essais</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="seo-hubs-line">
+        Pôles emblématiques couverts : <strong>Gare Saint-Roch</strong>, <strong>Comédie</strong>, <strong>Corum</strong>, <strong>Albert 1er</strong>, <strong>Rives du Lez</strong>, <strong>Place de l'Europe</strong>, <strong>Odysseum</strong>, <strong>Mosson</strong>, <strong>Sabines</strong>, <strong>Rondelet</strong>, <strong>Observatoire</strong>, <strong>Saint-Éloi</strong>, <strong>Port Marianne</strong>, <strong>Gare Sud de France</strong> et <strong>Notre-Dame de Sablassou</strong>.
+      </p>
+    </section>
 
     <!-- Independent Project & Open Data Footer -->
     <footer class="app-footer">

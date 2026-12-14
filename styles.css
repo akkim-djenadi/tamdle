@@ -1065,6 +1065,71 @@ a {
   border-radius: 8px;
 }
 
+@media (min-width: 520px) {
+  .ad-slot-host {
+    min-height: 90px;
+  }
+}
+
+/* SEO / GEO Editorial Block */
+.seo-about {
+  padding: 14px 14px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.seo-about h2 {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.seo-about p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.seo-modes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.71rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.seo-modes-table th,
+.seo-modes-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.seo-modes-table th {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: var(--bg-muted);
+}
+
+.seo-modes-table tr:last-child td {
+  border-bottom: none;
+}
+
+.seo-hubs-line {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+
 /* Footer */
 .app-footer {
   padding: 12px 14px 16px;
