@@ -14,6 +14,12 @@ export function isAdsConfigured(config = ADS_CONFIG) {
  * strictly when configured AND RGPD consent === 'accepted'.
  */
 export function syncGoogleAds(consent, containerEl, slotHostEl, config = ADS_CONFIG) {
+  if (typeof window !== 'undefined') {
+    window.adsbygoogle = window.adsbygoogle || [];
+    // Keep AdSense ad requests paused unless user explicitly accepted RGPD consent
+    window.adsbygoogle.pauseAdRequests = consent === 'accepted' ? 0 : 1;
+  }
+
   if (!containerEl || !slotHostEl) return false;
 
   if (!isAdsConfigured(config) || consent !== 'accepted') {
@@ -25,7 +31,7 @@ export function syncGoogleAds(consent, containerEl, slotHostEl, config = ADS_CON
   containerEl.hidden = false;
 
   if (!scriptLoaded && typeof document !== 'undefined') {
-    const existing = document.querySelector('script[data-tamdle-adsense]');
+    const existing = document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
     if (!existing) {
       const script = document.createElement('script');
       script.async = true;
