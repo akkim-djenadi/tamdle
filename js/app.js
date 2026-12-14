@@ -19,14 +19,17 @@ import {
 import {
   clearGameplayData,
   getConsent,
+  hasSeenRules,
   loadDailyState,
   loadStats,
   loadTheme,
+  markRulesSeen,
   recordGameOutcome,
   saveDailyState,
   saveTheme,
   setConsent
 } from './storage.js';
+import { syncGoogleAds } from './ads.js';
 
 const SLOT_META = [
   { type: 'line', title: 'Choisissez la Ligne 1', short: 'L1' },
@@ -130,6 +133,8 @@ function cacheDom() {
   dom.modalNetwork = document.getElementById('modal-network');
 
   dom.rgpdBanner = document.getElementById('rgpd-banner');
+  dom.adSlotWrapper = document.getElementById('ad-slot-wrapper');
+  dom.adSlotHost = document.getElementById('ad-slot-host');
   dom.btnRgpdAccept = document.getElementById('btn-rgpd-accept');
   dom.btnRgpdDecline = document.getElementById('btn-rgpd-decline');
   dom.btnRgpdDetails = document.getElementById('btn-rgpd-details');
@@ -164,12 +169,13 @@ function updateRgpdUi() {
   const consent = getConsent();
   dom.rgpdBanner.hidden = consent !== null;
   if (consent === 'accepted') {
-    dom.rgpdCurrentStatus.textContent = 'Stockage local accepté (progression, série et thème sauvegardés)';
+    dom.rgpdCurrentStatus.textContent = 'Stockage local accepté (progression, série, thème et Google Ads si activé)';
   } else if (consent === 'essential') {
-    dom.rgpdCurrentStatus.textContent = 'Mode essentiel uniquement (aucun historique sauvegardé)';
+    dom.rgpdCurrentStatus.textContent = 'Mode essentiel uniquement (sans publicité ni historique sauvegardé)';
   } else {
     dom.rgpdCurrentStatus.textContent = 'En attente de votre choix';
   }
+  syncGoogleAds(consent, dom.adSlotWrapper, dom.adSlotHost);
 }
 
 function createLinePill(line) {
@@ -676,6 +682,9 @@ async function handleShare() {
 }
 
 function closeAllModals() {
+  if (!dom.modalRules.hidden) {
+    markRulesSeen();
+  }
   dom.modalArchives.hidden = true;
   dom.modalRules.hidden = true;
   dom.modalFaq.hidden = true;
@@ -1069,6 +1078,11 @@ async function init() {
         : state.todayKey;
 
     loadPuzzle('tram', initialDate);
+
+    // Afficher les règles en pop-up lors de la toute première visite
+    if (!hasSeenRules()) {
+      openModal(dom.modalRules);
+    }
   } catch (error) {
     dom.feedbackBanner.textContent = 'Impossible de charger les données du réseau TaM (network.json).';
     dom.feedbackBanner.hidden = false;

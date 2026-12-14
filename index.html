@@ -227,10 +227,16 @@
       </section>
     </main>
 
+    <!-- Google Ads Container (activé via js/ads-config.js après consentement RGPD) -->
+    <aside id="ad-slot-wrapper" class="ad-slot-wrapper" aria-label="Espace publicitaire" hidden>
+      <span class="ad-label">Publicité</span>
+      <div id="ad-slot-host" class="ad-slot-host"></div>
+    </aside>
+
     <!-- Independent Project & Open Data Footer -->
     <footer class="app-footer">
       <p class="footer-disclaimer">
-        <strong>Tamdle</strong> est un projet indépendant, non affilié à la TaM (Transports de l'agglomération de Montpellier), utilisant les données Open Data de Montpellier Méditerranée Métropole :
+        <strong>Tamdle</strong> est un projet développé par <a href="https://destinationmontpellier.fr" target="_blank" rel="noopener noreferrer">Destination Montpellier</a> (destinationmontpellier.fr), non affilié à la TaM (Transports de l'agglomération de Montpellier), utilisant les données Open Data de Montpellier Méditerranée Métropole :
         <a href="https://data.montpellier3m.fr" target="_blank" rel="noopener noreferrer">data.montpellier3m.fr</a>.
       </p>
       <p class="footer-contact">
@@ -254,7 +260,7 @@
       <div class="rgpd-text">
         <strong>🍪 Confidentialité &amp; RGPD</strong>
         <p>
-          Tamdle n'utilise <strong>aucun cookie publicitaire ni traceur tiers</strong>. Seul le stockage local (<code>localStorage</code>) de votre navigateur est utilisé pour sauvegarder votre partie du jour, votre série (streak) et votre mode sombre.
+          Tamdle utilise le stockage local (<code>localStorage</code>) pour sauvegarder votre partie du jour, votre série (streak) et le thème sombre, ainsi que Google Ads (si activé) après votre accord.
           <button type="button" id="btn-rgpd-details" class="inline-link">En savoir plus</button>
         </p>
       </div>
@@ -405,9 +411,9 @@
           Conformément au Règlement Général sur la Protection des Données (RGPD), voici comment Tamdle traite vos préférences :
         </p>
         <ul class="rules-list">
-          <li><strong>Aucune donnée personnelle collectée :</strong> pas d'inscription, pas de traceur publicitaire, pas de cookie tiers.</li>
           <li><strong>Stockage local uniquement :</strong> si vous acceptez, votre progression quotidienne, vos statistiques, votre série (streak) et le thème sombre sont enregistrés localement dans votre navigateur (<code>localStorage</code>).</li>
-          <li><strong>Mode essentiel :</strong> si vous refusez, le jeu fonctionne pleinement en mémoire sans sauvegarder votre historique après fermeture de l'onglet.</li>
+          <li><strong>Publicité Google Ads :</strong> les annonces Google AdSense (lorsqu'elles sont activées) ne sont chargées qu'après votre consentement explicite.</li>
+          <li><strong>Mode essentiel :</strong> si vous refusez, aucune publicité n'est chargée et le jeu fonctionne en mémoire sans sauvegarder votre historique après fermeture de l'onglet.</li>
           <li><strong>Contact &amp; droits :</strong> pour toute question, contactez <a href="mailto:destination.montpellier@gmail.com">destination.montpellier@gmail.com</a>.</li>
         </ul>
         <p class="rgpd-status-line">

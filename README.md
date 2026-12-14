@@ -15,8 +15,13 @@ npm test                   # Exécute la suite de tests unitaires
 npm run generate:schedule  # Régénère 6 mois de parcours dans schedule.json
 ```
 
+## Publicité Google Ads (AdSense)
+Pour activer la bannière Google Ads (chargée uniquement après consentement RGPD), éditez `js/ads-config.js` :
+1. Renseignez votre `clientId` (`ca-pub-...`) et votre `slotId`.
+2. Passez `enabled: true` puis poussez sur GitHub.
+
 ## Données & Indépendance
-**Tamdle** est un projet indépendant, non affilié à la TaM (Transports de l'agglomération de Montpellier).
+**Tamdle** est un projet développé par [Destination Montpellier](https://destinationmontpellier.fr) (`destinationmontpellier.fr`), non affilié à la TaM (Transports de l'agglomération de Montpellier).
 Les données des arrêts, lignes et couleurs proviennent de l'Open Data de Montpellier Méditerranée Métropole ([data.montpellier3m.fr](https://data.montpellier3m.fr)) via [akkim-djenadi/tram-montpellier-pwa](https://github.com/akkim-djenadi/tram-montpellier-pwa).
 
 Contact : `destination.montpellier@gmail.com`

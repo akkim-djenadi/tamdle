@@ -16,7 +16,8 @@ import {
   validateGuess
 } from '../js/game.js';
 import { analyzeSchedule, regenerateSingleDay } from '../js/scheduler.js';
-import { loadStats, recordGameOutcome, setConsent } from '../js/storage.js';
+import { hasSeenRules, loadStats, markRulesSeen, recordGameOutcome, setConsent } from '../js/storage.js';
+import { isAdsConfigured } from '../js/ads.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const networkPath = path.resolve(__dirname, '../network.json');
@@ -220,6 +221,19 @@ test('formatShareText génère le résumé en emojis attendu (jour et archive)',
     attempts: [{ evaluation: ['correct', 'correct', 'correct', 'correct', 'correct'] }]
   });
   assert.equal(archiveShare, 'Tamdle #1 (Montpelliérain) [Archive] - 1/6\n🟩🟩🟩🟩🟩');
+});
+
+test('première visite règles et configuration Google Ads', () => {
+  const store = createMemoryStorage();
+  assert.equal(hasSeenRules(store), false);
+  markRulesSeen(store);
+  assert.equal(hasSeenRules(store), true);
+
+  // Placeholders / disabled must not activate ads
+  assert.equal(isAdsConfigured({ enabled: false, clientId: 'ca-pub-1234567890123456', slotId: '1234567890' }), false);
+  assert.equal(isAdsConfigured({ enabled: true, clientId: 'ca-pub-XXXXXXXXXXXXXXXX', slotId: '1234567890' }), false);
+  assert.equal(isAdsConfigured({ enabled: true, clientId: 'ca-pub-1234567890123456', slotId: '0000000000' }), false);
+  assert.equal(isAdsConfigured({ enabled: true, clientId: 'ca-pub-1234567890123456', slotId: '9876543210' }), true);
 });
 
 test('listAvailableDates et isAccessibleDate gèrent les énigmes précédentes sans futur', () => {

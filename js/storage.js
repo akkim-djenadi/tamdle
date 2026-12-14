@@ -3,6 +3,7 @@ import { MAX_ATTEMPTS } from './game.js';
 const STORAGE_PREFIX = 'tamdle-montpellier:v1';
 export const CONSENT_KEY = `${STORAGE_PREFIX}:rgpd-consent`;
 export const THEME_KEY = `${STORAGE_PREFIX}:theme`;
+export const SEEN_RULES_KEY = `${STORAGE_PREFIX}:seen-rules`;
 
 function getStorage(customStorage) {
   if (customStorage) return customStorage;
@@ -46,6 +47,26 @@ export function isPersistenceAllowed(customStorage) {
   return consent !== 'essential';
 }
 
+export function hasSeenRules(customStorage) {
+  const store = getStorage(customStorage);
+  if (!store) return false;
+  try {
+    return store.getItem(SEEN_RULES_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markRulesSeen(customStorage) {
+  const store = getStorage(customStorage);
+  if (!store) return;
+  try {
+    store.setItem(SEEN_RULES_KEY, '1');
+  } catch {
+    // ignore
+  }
+}
+
 export function clearGameplayData(customStorage) {
   const store = getStorage(customStorage);
   if (!store || typeof store.length !== 'number') return;
@@ -53,7 +74,7 @@ export function clearGameplayData(customStorage) {
     const keysToRemove = [];
     for (let i = 0; i < store.length; i += 1) {
       const k = store.key(i);
-      if (k && k.startsWith(`${STORAGE_PREFIX}:`) && k !== CONSENT_KEY) {
+      if (k && k.startsWith(`${STORAGE_PREFIX}:`) && k !== CONSENT_KEY && k !== SEEN_RULES_KEY) {
         keysToRemove.push(k);
       }
     }
