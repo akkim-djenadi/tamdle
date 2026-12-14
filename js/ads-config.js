@@ -9,7 +9,7 @@
  */
 export const ADS_CONFIG = {
   enabled: false,
-  clientId: 'ca-pub-XXXXXXXXXXXXXXXX',
+  clientId: 'ca-pub-4306241649509419',
   slotId: '0000000000',
   format: 'auto',
   fullWidthResponsive: true
